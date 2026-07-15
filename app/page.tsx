@@ -1,65 +1,415 @@
-import Image from "next/image";
+'use client';
+
+import { useState, useEffect } from 'react';
+import Link from 'next/link';
+import { useDiagnosis } from '@/context/DiagnosisContext';
+import { 
+  HomeIcon, 
+  CameraIcon, 
+  HistoryIcon, 
+  BakingIcon, 
+  SewingIcon, 
+  GardeningIcon, 
+  IdeaIcon, 
+  EmptyIcon,
+  ChevronRightIcon,
+  SparklesIcon,
+  CheckIcon,
+  GlobeIcon
+} from '@/components/Icons';
+
+const ONBOARDING_SLIDES = [
+  {
+    title: 'Snap the Flop',
+    desc: 'Take a quick photo of your cake, seam, or seedling failure. Our analysis engine is ready to scan it.',
+    icon: <CameraIcon size={72} className="text-blue-600 dark:text-blue-400" />,
+    color: 'bg-blue-50 dark:bg-blue-950/20 border-blue-100 dark:border-blue-900/40 text-blue-600 dark:text-blue-400'
+  },
+  {
+    title: 'Add Quick Context',
+    desc: 'Choose custom chips for your project details—no long forms. Tell us your water levels, oven heat, or fabric type.',
+    icon: <HistoryIcon size={72} className="text-amber-500 dark:text-amber-400" />,
+    color: 'bg-amber-50 dark:bg-amber-950/20 border-amber-100 dark:border-amber-900/40 text-amber-555 dark:text-amber-400'
+  },
+  {
+    title: 'Get the Fix',
+    desc: 'Receive a confidence-rated diagnosis, step-by-step resolution guides, similar community cases, and tutorials.',
+    icon: <SparklesIcon size={72} className="text-emerald-500 dark:text-emerald-400" />,
+    color: 'bg-emerald-50 dark:bg-emerald-950/20 border-emerald-100 dark:border-emerald-900/40 text-emerald-600 dark:text-emerald-400'
+  }
+];
 
 export default function Home() {
+  const { history, savedAdvice, language, setLanguage, t } = useDiagnosis();
+  
+  // Splash Screen State
+  const [showSplash, setShowSplash] = useState(true);
+  const [isSplashFading, setIsSplashFading] = useState(false);
+
+  // Onboarding State
+  const [showOnboarding, setShowOnboarding] = useState<boolean | null>(null);
+  const [currentSlide, setCurrentSlide] = useState(0);
+
+  // Language Modal State
+  const [isLanguageModalOpen, setIsLanguageModalOpen] = useState(false);
+
+  useEffect(() => {
+    // 1. Splash timings
+    const fadeTimer = setTimeout(() => {
+      setIsSplashFading(true);
+    }, 1800);
+
+    const removeTimer = setTimeout(() => {
+      setShowSplash(false);
+    }, 2400);
+
+    // 2. Onboarding check
+    const onboarded = localStorage.getItem('fixit_onboarded');
+    setShowOnboarding(!onboarded);
+
+    return () => {
+      clearTimeout(fadeTimer);
+      clearTimeout(removeTimer);
+    };
+  }, []);
+
+  const handleNext = () => {
+    if (currentSlide < ONBOARDING_SLIDES.length - 1) {
+      setCurrentSlide(prev => prev + 1);
+    } else {
+      handleCompleteOnboarding();
+    }
+  };
+
+  const handleCompleteOnboarding = () => {
+    localStorage.setItem('fixit_onboarded', 'true');
+    setShowOnboarding(false);
+  };
+
+  const resetOnboarding = () => {
+    localStorage.removeItem('fixit_onboarded');
+    setCurrentSlide(0);
+    setShowOnboarding(true);
+  };
+
+  const getCategoryIcon = (category: string) => {
+    switch (category) {
+      case 'baking': return <BakingIcon size={14} className="inline mr-1" />;
+      case 'sewing': return <SewingIcon size={14} className="inline mr-1" />;
+      case 'gardening': return <GardeningIcon size={14} className="inline mr-1" />;
+      default: return null;
+    }
+  };
+
+  const getCategoryColor = (category: string) => {
+    switch (category) {
+      case 'baking': return 'bg-amber-100 text-amber-800 dark:bg-amber-950 dark:text-amber-300';
+      case 'sewing': return 'bg-indigo-100 text-indigo-800 dark:bg-indigo-950 dark:text-indigo-300';
+      case 'gardening': return 'bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300';
+      default: return 'bg-slate-100 text-slate-800 dark:bg-slate-855 dark:text-slate-355';
+    }
+  };
+
+  const recentHistory = history.slice(0, 3);
+
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
+    <div className="h-full w-full relative overflow-hidden flex flex-col">
+      {/* 🚀 Splash Screen Overlay */}
+      {showSplash && (
+        <div 
+          className={`absolute inset-0 z-50 flex flex-col items-center justify-between py-20 px-6 bg-gradient-to-b from-slate-950 via-blue-950 to-slate-950 text-white ${
+            isSplashFading ? 'splash-exit' : ''
+          }`}
+        >
+          <div /> {/* Spacer */}
+          <div className="flex flex-col items-center space-y-5">
+            {/* Glowing Wrench & Sparkle Icon Logo */}
+            <div className="w-20 h-20 rounded-[28px] bg-gradient-to-tr from-blue-600 to-indigo-700 flex items-center justify-center shadow-lg shadow-blue-500/20 animate-pulse-glow border border-blue-400/20">
+              <SparklesIcon size={38} className="text-white" />
+            </div>
+            <div className="text-center opacity-0 animate-slide-up-fade">
+              <h1 className="text-3xl font-extrabold tracking-tight bg-gradient-to-r from-blue-400 via-indigo-200 to-emerald-400 bg-clip-text text-transparent">
+                Fix It AI
+              </h1>
+              <p className="text-[10px] text-blue-300/60 tracking-widest uppercase font-black mt-1.5">
+                Intelligent Home Assistant
+              </p>
+            </div>
+          </div>
+          <div className="flex flex-col items-center space-y-2 opacity-50">
+            <div className="w-8 h-8 border-2 border-blue-500/30 border-t-blue-500 rounded-full animate-spin" />
+            <span className="text-[9px] text-slate-500 font-bold uppercase tracking-wider mt-1">v1.1.0</span>
+          </div>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+      )}
+
+      {/* 📱 Onboarding Check & Page Views */}
+      {showOnboarding === null ? (
+        <div className="h-full flex items-center justify-center bg-slate-50 dark:bg-slate-900">
+          <div className="w-10 h-10 border-4 border-blue-600 border-t-transparent rounded-full animate-spin" />
         </div>
-      </main>
+      ) : showOnboarding ? (
+        /* Onboarding Screen Slider */
+        <div className="h-full flex flex-col bg-white dark:bg-slate-900 justify-between p-6 overflow-y-auto select-none">
+          {/* Top Header controls */}
+          <div className="flex justify-between items-center shrink-0">
+            <div className="flex items-center gap-1.5">
+              <span className="w-2.5 h-2.5 bg-blue-600 rounded-full" />
+              <span className="text-sm font-black text-slate-800 dark:text-white">Fix It</span>
+            </div>
+            <button 
+              onClick={handleCompleteOnboarding}
+              className="text-xs font-bold text-slate-400 hover:text-slate-600 dark:hover:text-slate-200"
+            >
+              Skip
+            </button>
+          </div>
+
+          {/* Animated illustration and text slide */}
+          <div key={currentSlide} className="flex-1 flex flex-col items-center justify-center py-6 text-center space-y-6 animate-slide-in">
+            {/* Circular Graphic Card */}
+            <div className={`w-36 h-36 rounded-[32px] border flex items-center justify-center shadow-inner relative overflow-hidden animate-float ${ONBOARDING_SLIDES[currentSlide].color}`}>
+              {ONBOARDING_SLIDES[currentSlide].icon}
+            </div>
+
+            <div className="space-y-2 max-w-[280px]">
+              <h2 className="text-xl font-black text-slate-950 dark:text-white">
+                {ONBOARDING_SLIDES[currentSlide].title}
+              </h2>
+              <p className="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">
+                {ONBOARDING_SLIDES[currentSlide].desc}
+              </p>
+            </div>
+          </div>
+
+          {/* Action slide indicators and CTA */}
+          <div className="space-y-6 shrink-0 pb-2">
+            {/* Slide dots */}
+            <div className="flex justify-center gap-2">
+              {ONBOARDING_SLIDES.map((_, idx) => (
+                <span 
+                  key={idx}
+                  onClick={() => setCurrentSlide(idx)}
+                  className={`h-2 rounded-full transition-all duration-300 cursor-pointer ${
+                    currentSlide === idx 
+                      ? 'w-6 bg-blue-600' 
+                      : 'w-2 bg-slate-200 dark:bg-slate-800'
+                  }`}
+                />
+              ))}
+            </div>
+
+            {/* Action button */}
+            <button
+              onClick={handleNext}
+              className="w-full bg-blue-600 hover:bg-blue-700 text-white font-bold py-4 rounded-2xl shadow-lg transition-all text-sm active:scale-98"
+            >
+              {currentSlide === ONBOARDING_SLIDES.length - 1 ? 'Get Started' : 'Next'}
+            </button>
+          </div>
+        </div>
+      ) : (
+        /* Home/Gallery View Dashboard */
+        <div className="h-full flex flex-col bg-slate-55 dark:bg-slate-900 overflow-y-auto">
+          {/* Header */}
+          <div className="bg-gradient-to-br from-blue-600 via-blue-700 to-indigo-800 text-white px-6 py-8 relative overflow-hidden shrink-0">
+            <div className="absolute right-0 bottom-0 translate-y-6 translate-x-6 w-32 h-32 bg-white/10 rounded-full blur-xl" />
+            <div className="absolute left-1/4 top-0 -translate-y-8 w-24 h-24 bg-blue-500/20 rounded-full blur-lg" />
+            
+            <div className="flex justify-between items-start">
+              <div>
+                <h1 className="text-3xl font-extrabold tracking-tight">{t('title')}</h1>
+                <p className="text-blue-100 text-sm mt-1">{t('subtitle')}</p>
+              </div>
+              
+              <div className="flex items-center gap-2">
+                {/* 🌐 Language Switcher Button */}
+                <button
+                  onClick={() => setIsLanguageModalOpen(true)}
+                  className="language-switcher-btn bg-white/15 hover:bg-white/25 text-white p-2 rounded-xl border border-white/15 transition-all flex items-center justify-center shrink-0"
+                  title={t('selectLanguage')}
+                >
+                  <GlobeIcon size={14} />
+                  <span className="text-[10px] font-black ml-1 uppercase">{language}</span>
+                </button>
+
+                <button
+                  onClick={resetOnboarding}
+                  className="bg-white/10 hover:bg-white/20 text-white/90 text-[10px] font-bold px-2.5 py-1.5 rounded-lg border border-white/10 transition-colors"
+                  title={t('helpTour')}
+                >
+                  {t('helpTour')}
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div className="flex-1 px-5 py-6 space-y-6">
+            {/* Main CTA: Start New Diagnosis */}
+            <div className="bg-white dark:bg-slate-800 rounded-2xl shadow-sm border border-slate-100 dark:border-slate-700 p-5 relative overflow-hidden transition-all hover:shadow-md hover:scale-[1.01]">
+              <div className="absolute -right-6 -bottom-6 text-slate-100 dark:text-slate-700 select-none pointer-events-none">
+                <CameraIcon size={96} />
+              </div>
+              <h2 className="text-lg font-bold text-slate-950 dark:text-white">{t('wrong')}</h2>
+              <p className="text-slate-500 dark:text-slate-400 text-xs mt-1 mb-5 max-w-[80%]">
+                {t('cameraDesc')}
+              </p>
+              <Link href="/camera" className="block">
+                <button className="w-full bg-blue-600 hover:bg-blue-700 active:scale-95 text-white font-bold py-3.5 px-6 rounded-xl flex items-center justify-center gap-2 shadow-sm transition-all text-sm">
+                  <CameraIcon size={18} /> {t('startBtn')}
+                </button>
+              </Link>
+            </div>
+
+            {/* Dashboard Widgets: Saved Advice Counter */}
+            {savedAdvice.length > 0 && (
+              <div className="bg-gradient-to-r from-amber-500/10 to-orange-500/10 border border-amber-500/20 dark:border-amber-500/10 rounded-2xl p-4 flex items-center justify-between">
+                <div className="flex items-center gap-3">
+                  <div className="text-amber-600 dark:text-amber-500">
+                    <IdeaIcon size={28} />
+                  </div>
+                  <div>
+                    <h3 className="text-sm font-bold text-slate-880 dark:text-slate-200">{t('bookmarkWidget')}</h3>
+                    <p className="text-slate-500 dark:text-slate-400 text-xs">{t('bookmarkSub')}</p>
+                  </div>
+                </div>
+                <span className="bg-amber-500 text-white font-black text-sm px-3 py-1 rounded-full">
+                  {savedAdvice.length}
+                </span>
+              </div>
+            )}
+
+            {/* Recent History Section */}
+            <div>
+              <div className="flex justify-between items-center mb-3">
+                <h2 className="text-sm font-bold tracking-wider text-slate-400 dark:text-slate-500 uppercase">{t('recentTitle')}</h2>
+                {history.length > 0 && (
+                  <Link href="/history" className="text-xs font-semibold text-blue-600 hover:underline flex items-center gap-0.5">
+                    {t('viewAll')} ({history.length}) <ChevronRightIcon size={12} />
+                  </Link>
+                )}
+              </div>
+
+              {history.length === 0 ? (
+                <div className="bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-2xl py-12 px-4 text-center">
+                  <div className="text-slate-300 dark:text-slate-600 flex justify-center mb-3">
+                    <EmptyIcon size={48} />
+                  </div>
+                  <p className="text-slate-650 dark:text-slate-300 font-semibold text-sm mb-1">{t('noFailures')}</p>
+                  <p className="text-slate-400 dark:text-slate-500 text-xs max-w-[200px] mx-auto mb-4">
+                    {t('noFailuresSub')}
+                  </p>
+                </div>
+              ) : (
+                <div className="space-y-3">
+                  {recentHistory.map((entry) => (
+                    <Link key={entry.id} href={`/detail/${entry.id}`} className="block">
+                      <div className="bg-white dark:bg-slate-800 rounded-xl border border-slate-100 dark:border-slate-700 p-3 flex gap-3 items-center hover:bg-slate-55 dark:hover:bg-slate-755 transition-colors shadow-sm animate-fade-in">
+                        <img
+                          src={entry.photo}
+                          alt={entry.diagnosis.issue}
+                          className="w-14 h-14 object-cover rounded-lg flex-shrink-0 bg-slate-100"
+                        />
+                        <div className="flex-1 min-w-0">
+                          <div className="flex items-center gap-1.5 mb-0.5">
+                            <span className={`text-[10px] font-bold px-2 py-0.5 rounded-full flex items-center ${getCategoryColor(entry.category)}`}>
+                              {getCategoryIcon(entry.category)} {entry.category.toUpperCase()}
+                            </span>
+                            <span className="text-[10px] text-slate-400">
+                              {new Date(entry.timestamp).toLocaleDateString(undefined, { month: 'short', day: 'numeric' })}
+                            </span>
+                          </div>
+                          <h3 className="font-bold text-sm text-slate-900 dark:text-white truncate">
+                            {entry.diagnosis.issue}
+                          </h3>
+                          <p className="text-xs text-slate-500 dark:text-slate-400 truncate">
+                            {entry.diagnosis.fix}
+                          </p>
+                        </div>
+                        <div className="text-right shrink-0">
+                          <span className="text-xs font-bold text-emerald-600 bg-emerald-50 dark:bg-emerald-950/30 px-2 py-1 rounded-md">
+                            {entry.diagnosis.confidence}%
+                          </span>
+                        </div>
+                      </div>
+                    </Link>
+                  ))}
+                </div>
+              )}
+            </div>
+          </div>
+
+          {/* Persistent Bottom Bar */}
+          <div className="shrink-0 border-t border-slate-100 dark:border-slate-850 bg-white dark:bg-slate-900 py-3 px-6 flex justify-around items-center">
+            <Link href="/" className="flex flex-col items-center gap-0.5 text-blue-600">
+              <HomeIcon size={20} />
+              <span className="text-[9px] font-bold">{t('home')}</span>
+            </Link>
+            <Link href="/camera" className="flex flex-col items-center gap-0.5 text-slate-400 hover:text-blue-500 transition-colors">
+              <CameraIcon size={20} />
+              <span className="text-[9px] font-semibold">{t('diagnose')}</span>
+            </Link>
+            <Link href="/history" className="flex flex-col items-center gap-0.5 text-slate-400 hover:text-blue-500 transition-colors">
+              <HistoryIcon size={20} />
+              <span className="text-[9px] font-semibold">{t('history')}</span>
+            </Link>
+          </div>
+        </div>
+      )}
+
+      {/* 🌐 Language Selection Bottom Sheet Drawer */}
+      {isLanguageModalOpen && (
+        <div className="fixed inset-0 bg-slate-950/80 flex items-end justify-center z-50 animate-fade-in backdrop-blur-sm">
+          {/* Backdrop close area */}
+          <div className="absolute inset-0 -z-10" onClick={() => setIsLanguageModalOpen(false)} />
+          
+          <div className="bg-white dark:bg-slate-900 border-t border-slate-200 dark:border-slate-800 w-full max-w-sm rounded-t-3xl p-5 shadow-2xl space-y-4 animate-slide-in">
+            <div className="flex justify-between items-center pb-2 border-b border-slate-100 dark:border-slate-800">
+              <h3 className="text-sm font-black text-slate-950 dark:text-white flex items-center gap-1.5">
+                <GlobeIcon size={16} className="text-blue-600" /> {t('selectLanguage')}
+              </h3>
+              <button 
+                onClick={() => setIsLanguageModalOpen(false)}
+                className="text-slate-400 hover:text-slate-600 text-xs font-bold p-1"
+              >
+                ✕
+              </button>
+            </div>
+
+            <div className="space-y-2">
+              {[
+                { code: 'en', name: 'English', desc: 'English UI Translation' },
+                { code: 'es', name: 'Español', desc: 'Traducción en Español' },
+                { code: 'fr', name: 'Français', desc: 'Traduction en Français' }
+              ].map((lang) => {
+                const isSelected = language === lang.code;
+                return (
+                  <button
+                    key={lang.code}
+                    onClick={() => {
+                      setLanguage(lang.code);
+                      setIsLanguageModalOpen(false);
+                    }}
+                    className={`w-full p-4 rounded-xl text-xs font-bold transition-all text-left border flex items-center justify-between active:scale-98 ${
+                      isSelected
+                        ? 'bg-blue-600 text-white border-blue-600 shadow-md'
+                        : 'bg-slate-50 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-750'
+                    }`}
+                  >
+                    <div>
+                      <span className="block font-bold">{lang.name}</span>
+                      <span className={`text-[10px] block mt-0.5 ${isSelected ? 'text-blue-100' : 'text-slate-450 dark:text-slate-500'}`}>
+                        {lang.desc}
+                      </span>
+                    </div>
+                    {isSelected && <CheckIcon size={16} className="shrink-0" />}
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 }

@@ -1,0 +1,192 @@
+'use client';
+
+import { useState } from 'react';
+import { useRouter } from 'next/navigation';
+import { useDiagnosis } from '@/context/DiagnosisContext';
+
+interface QuestionSchema {
+  id: string;
+  question: string;
+  options: string[];
+}
+
+const categoryQuestions: { [key: string]: QuestionSchema[] } = {
+  baking: [
+    {
+      id: 'item',
+      question: 'What were you baking?',
+      options: ['Cake', 'Cookies', 'Bread', 'Pastry']
+    },
+    {
+      id: 'temp',
+      question: 'What temperature was the oven?',
+      options: ['Low (275-325°F)', 'Medium (350-375°F)', 'High (400°F+)']
+    },
+    {
+      id: 'duration',
+      question: 'How long did it bake?',
+      options: ['Under 15 mins', '15-30 mins', '30-60 mins', 'Over 60 mins']
+    }
+  ],
+  sewing: [
+    {
+      id: 'project',
+      question: 'What type of project?',
+      options: ['Garment', 'Quilting', 'Home Decor', 'Accessory']
+    },
+    {
+      id: 'fabric',
+      question: 'What fabric was used?',
+      options: ['Woven Cotton', 'Knit / Stretch', 'Denim / Canvas', 'Silk / Delicate']
+    },
+    {
+      id: 'issue',
+      question: 'What exactly went wrong?',
+      options: ['Tangled threads', 'Puckered seams', 'Skipped stitches', 'Broken needle']
+    }
+  ],
+  gardening: [
+    {
+      id: 'plant',
+      question: 'What did you plant?',
+      options: ['Vegetables', 'Flowers', 'Houseplants', 'Herbs']
+    },
+    {
+      id: 'conditions',
+      question: 'Water & sunlight conditions?',
+      options: ['Wet soil + shade', 'Dry soil + bright sun', 'Moist soil + medium light']
+    },
+    {
+      id: 'timing',
+      question: 'When did the problem start?',
+      options: ['Suddenly overnight', 'Gradually over weeks', 'Since germinating']
+    }
+  ]
+};
+
+export default function DetailsPage() {
+  const router = useRouter();
+  const diagnosis = useDiagnosis();
+  const [answers, setAnswers] = useState<{ [key: string]: string }>({});
+  const [explanation, setExplanation] = useState('');
+
+  if (!diagnosis.currentPhoto) {
+    router.push('/camera');
+    return null;
+  }
+
+  const questions = categoryQuestions[diagnosis.currentCategory] || [];
+  const isComplete = questions.every((q) => answers[q.question]);
+
+  const handleSelectOption = (questionText: string, optionValue: string) => {
+    setAnswers({ ...answers, [questionText]: optionValue });
+  };
+
+  const handleSubmit = () => {
+    if (isComplete) {
+      const finalAnswers = { ...answers };
+      if (explanation.trim()) {
+        finalAnswers['observations'] = explanation;
+      }
+      diagnosis.setCurrentAnswers(finalAnswers);
+      router.push('/diagnosis');
+    }
+  };
+
+  return (
+    <div className="h-full flex flex-col bg-slate-50 dark:bg-slate-900 overflow-y-auto">
+      {/* Header */}
+      <div className="bg-white dark:bg-slate-900 border-b border-slate-100 dark:border-slate-800 px-4 py-4 flex items-center justify-between shrink-0">
+        <button onClick={() => router.back()} className="text-xl font-bold p-1 text-slate-400 hover:text-slate-900 dark:hover:text-white">
+          ←
+        </button>
+        <div className="text-center">
+          <h1 className="text-sm font-bold text-slate-850 dark:text-slate-100">Context Questions</h1>
+          <p className="text-[10px] text-slate-450 dark:text-slate-500 font-semibold uppercase tracking-wider">Step 3 of 3</p>
+        </div>
+        <div className="w-6" />
+      </div>
+
+      {/* Progress Bar */}
+      <div className="w-full h-1 bg-slate-100 dark:bg-slate-800 shrink-0">
+        <div className="w-full h-full bg-blue-600 rounded-r-full" />
+      </div>
+
+      {/* Form Area */}
+      <div className="flex-1 px-5 py-6 space-y-6">
+        <div className="bg-white dark:bg-slate-800 border border-slate-100 dark:border-slate-700 p-4 rounded-2xl flex items-center gap-3 shadow-sm shrink-0">
+          <img src={diagnosis.currentPhoto} alt="Failure preview" className="w-12 h-12 object-cover rounded-lg bg-slate-100 shrink-0" />
+          <div>
+            <h3 className="text-xs font-bold text-slate-450 dark:text-slate-400 uppercase tracking-wider">Category Selected</h3>
+            <p className="text-sm font-bold text-slate-900 dark:text-white capitalize">{diagnosis.currentCategory}</p>
+          </div>
+        </div>
+
+        <div className="space-y-6 pb-6">
+          {questions.map((q, qIndex) => (
+            <div key={q.id} className="space-y-3">
+              <label className="block text-xs font-bold text-slate-400 dark:text-slate-500 uppercase tracking-wider">
+                Question {qIndex + 1}: {q.question}
+              </label>
+              
+              <div className="flex flex-wrap gap-2.5">
+                {q.options.map((opt) => {
+                  const isSelected = answers[q.question] === opt;
+                  return (
+                    <button
+                      key={opt}
+                      onClick={() => handleSelectOption(q.question, opt)}
+                      className={`px-4 py-2.5 rounded-full text-xs font-bold transition-all active:scale-95 text-left border ${
+                        isSelected
+                          ? 'bg-blue-600 text-white border-blue-600 shadow-sm'
+                          : 'bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-350 border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-750'
+                      }`}
+                    >
+                      {opt}
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+          ))}
+
+          {/* User observations explanation input */}
+          <div className="space-y-3 pt-2 pb-6">
+            <label className="block text-xs font-bold text-slate-400 dark:text-slate-500 uppercase tracking-wider">
+              Explain progress or notes (Optional)
+            </label>
+            <div className="aurora-border-glow">
+              <textarea
+                value={explanation}
+                onChange={(e) => setExplanation(e.target.value)}
+                placeholder="Describe your progress, soil wetness, climate details, fabric type, or steps already tried..."
+                className="aurora-input min-h-[90px] resize-none"
+              />
+            </div>
+          </div>
+        </div>
+      </div>
+
+      {/* Actions */}
+      <div className="shrink-0 border-t border-slate-150 dark:border-slate-800 px-5 py-4 flex gap-4 bg-white dark:bg-slate-900">
+        <button
+          onClick={() => router.back()}
+          className="flex-1 border border-slate-250 dark:border-slate-700 text-slate-700 dark:text-slate-350 font-bold py-3.5 rounded-xl transition-colors text-sm"
+        >
+          Back
+        </button>
+        <button
+          onClick={handleSubmit}
+          disabled={!isComplete}
+          className={`flex-1 font-bold py-3.5 rounded-xl transition-all shadow-md text-sm ${
+            isComplete
+              ? 'bg-blue-600 hover:bg-blue-700 text-white active:scale-95'
+              : 'bg-slate-200 dark:bg-slate-800 text-slate-400 dark:text-slate-650 cursor-not-allowed shadow-none'
+          }`}
+        >
+          Get Diagnosis
+        </button>
+      </div>
+    </div>
+  );
+}
