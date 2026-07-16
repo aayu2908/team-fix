@@ -222,7 +222,7 @@ export default function Home() {
                 {/* Avatar with Aurora Ring */}
                 <div className="w-9 h-9 rounded-full bg-gradient-to-tr from-amber-400 via-pink-500 to-purple-600 p-[1.5px] shadow-md transition-transform active:scale-95 cursor-pointer">
                   <img 
-                    src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=100&fit=crop&q=80" 
+                    src="data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' fill='none'%3E%3Ccircle cx='50' cy='50' r='50' fill='%238C4F2B'/%3E%3Ccircle cx='50' cy='40' r='18' fill='%23FAF2EB'/%3E%3Cpath d='M18 78c0-15 12-25 32-25s32 10 32 25' fill='%23FAF2EB'/%3E%3C/svg%3E" 
                     alt="Profile Avatar" 
                     className="w-full h-full object-cover rounded-full border border-white/10" 
                   />

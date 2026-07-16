@@ -269,7 +269,7 @@ const DiagnosisContext = createContext<DiagnosisContextType | undefined>(undefin
 const PRESEEDED_HISTORY: DiagnosisEntry[] = [
   {
     id: 'seed-gardening',
-    photo: 'https://images.unsplash.com/photo-1599599810769-bcde5a160d32?w=400&q=80',
+    photo: 'data:image/svg+xml;utf8,%3Csvg xmlns=\'http://www.w3.org/2000/svg\' viewBox=\'0 0 400 300\' fill=\'none\'%3E%3Crect width=\'400\' height=\'300\' rx=\'16\' fill=\'%23FAF2EB\'/%3E%3Cpath d=\'M150 170h100l-15 50h-70l-15-50z\' fill=\'%238C4F2B\'/%3E%3Cpath d=\'M170 170c-5-20-15-30-25-30M200 170c0-25-10-35-15-35M230 170c10-20 5-30-5-30\' stroke=\'%233F7A5C\' stroke-width=\'4\' stroke-linecap=\'round\' fill=\'none\'/%3E%3Ctext x=\'200\' y=\'250\' fill=\'%238C4F2B\' font-family=\'sans-serif\' font-size=\'16\' font-weight=\'bold\' text-anchor=\'middle\'%3ELeggy Seedlings Fail%3C/text%3E%3C/svg%3E',
     category: 'gardening',
     contextAnswers: {
       'What did you plant?': 'Tomato Seedlings',
@@ -295,7 +295,7 @@ const PRESEEDED_HISTORY: DiagnosisEntry[] = [
   },
   {
     id: 'seed-baking',
-    photo: 'https://images.unsplash.com/photo-1578985545062-69928b1d9587?w=400&q=80',
+    photo: 'data:image/svg+xml;utf8,%3Csvg xmlns=\'http://www.w3.org/2000/svg\' viewBox=\'0 0 400 300\' fill=\'none\'%3E%3Crect width=\'400\' height=\'300\' rx=\'16\' fill=\'%23FAF2EB\'/%3E%3Cpath d=\'M100 180h200v40H100z\' fill=\'%23E5CBB2\'/%3E%3Cpath d=\'M110 180c40-15 70-15 90 0s50 15 90 0v-30H110v30z\' fill=\'%238C4F2B\'/%3E%3Cpath d=\'M200 135c-20 0-30 10-30 10h60s-10-10-30-10z\' fill=\'%23FAF2EB\' opacity=\'0.6\'/%3E%3Ctext x=\'200\' y=\'250\' fill=\'%238C4F2B\' font-family=\'sans-serif\' font-size=\'16\' font-weight=\'bold\' text-anchor=\'middle\'%3ESunken Baking Fail%3C/text%3E%3C/svg%3E',
     category: 'baking',
     contextAnswers: {
       'What were you baking?': 'Chocolate Cake',
@@ -320,7 +320,7 @@ const PRESEEDED_HISTORY: DiagnosisEntry[] = [
   },
   {
     id: 'seed-sewing',
-    photo: 'https://images.unsplash.com/photo-1605797141072-05f2122b51fa?w=400&q=80',
+    photo: 'data:image/svg+xml;utf8,%3Csvg xmlns=\'http://www.w3.org/2000/svg\' viewBox=\'0 0 400 300\' fill=\'none\'%3E%3Crect width=\'400\' height=\'300\' rx=\'16\' fill=\'%23FAF2EB\'/%3E%3Cpath d=\'M120 70l160 160M280 230c-20 20-50 0-70-20s-20-40 0-60 40-10 60 10\' stroke=\'%233F7A5C\' stroke-width=\'4\' stroke-linecap=\'round\' fill=\'none\'/%3E%3Cpath d=\'M120 70c5-5 10 5 10 5\' stroke=\'%238C4F2B\' stroke-width=\'2\' fill=\'none\'/%3E%3Ctext x=\'200\' y=\'250\' fill=\'%232B1F1A\' font-family=\'sans-serif\' font-size=\'16\' font-weight=\'bold\' text-anchor=\'middle\'%3ETangled Sewing Fail%3C/text%3E%3C/svg%3E',
     category: 'sewing',
     contextAnswers: {
       'What type of project?': 'Garment',
