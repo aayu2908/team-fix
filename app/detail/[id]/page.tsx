@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useState, use } from 'react';
 import { useRouter } from 'next/navigation';
 import { useDiagnosis } from '@/context/DiagnosisContext';
 import { 
@@ -12,10 +12,11 @@ import {
   FeedbackIcon 
 } from '@/components/Icons';
 
-export default function DetailPage({ params }: { params: { id: string } }) {
+export default function DetailPage({ params }: { params: Promise<{ id: string }> }) {
+  const unwrappedParams = use(params);
   const router = useRouter();
   const { history, deleteDiagnosis } = useDiagnosis();
-  const entry = history.find((e) => e.id === params.id);
+  const entry = history.find((e) => e.id === unwrappedParams.id);
   
   // Accordion expanded sections
   const [expandedSection, setExpandedSection] = useState<'alternate' | 'steps' | null>('steps');
