@@ -35,7 +35,7 @@ export default function CategoryPage() {
   };
 
   return (
-    <div className="h-full flex flex-col bg-slate-50 dark:bg-slate-900 overflow-y-auto">
+    <div className="h-full flex flex-col bg-slate-50 dark:bg-slate-900 overflow-hidden">
       {/* Header */}
       <div className="bg-white dark:bg-slate-900 border-b border-slate-100 dark:border-slate-800 px-4 py-4 flex items-center justify-between shrink-0">
         <button onClick={() => router.back()} className="text-xl font-bold p-1 text-slate-400 hover:text-slate-900 dark:hover:text-white">
@@ -53,7 +53,7 @@ export default function CategoryPage() {
         <div className="w-2/3 h-full bg-blue-600 rounded-r-full" />
       </div>
 
-      <div className="flex-1 px-6 py-8 flex flex-col justify-center">
+      <div className="flex-1 px-6 py-8 flex flex-col justify-center overflow-y-auto">
         <div className="text-center mb-6">
           <h2 className="text-xl font-black text-slate-900 dark:text-white">What are you fixing?</h2>
           <p className="text-xs text-slate-450 dark:text-slate-400 mt-1.5">Select a category to load custom diagnosis questions.</p>

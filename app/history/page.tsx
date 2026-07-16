@@ -37,7 +37,7 @@ export default function HistoryPage() {
   };
 
   return (
-    <div className="h-full flex flex-col bg-slate-55 dark:bg-slate-900 overflow-y-auto">
+    <div className="h-full flex flex-col bg-slate-55 dark:bg-slate-900 overflow-hidden">
       {/* Header */}
       <div className="bg-white dark:bg-slate-900 border-b border-slate-100 dark:border-slate-800 px-4 py-4 flex items-center justify-between shrink-0">
         <button onClick={() => router.push('/')} className="text-xl font-bold p-1 text-slate-400 hover:text-slate-900 dark:hover:text-white">
@@ -47,7 +47,7 @@ export default function HistoryPage() {
         <div className="w-6" />
       </div>
 
-      <div className="flex-1 px-5 py-5 space-y-4">
+      <div className="flex-1 px-5 py-5 space-y-4 overflow-y-auto">
         {history.length === 0 ? (
           <div className="h-full flex flex-col items-center justify-center text-center py-20 animate-fade-in">
             <div className="text-slate-350 dark:text-slate-650 flex justify-center mb-3">

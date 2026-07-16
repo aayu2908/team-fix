@@ -84,7 +84,7 @@ export default function DetailPage({ params }: { params: { id: string } }) {
   );
 
   return (
-    <div className="h-full flex flex-col bg-slate-55 dark:bg-slate-900 overflow-y-auto">
+    <div className="h-full flex flex-col bg-slate-55 dark:bg-slate-900 overflow-hidden">
       {/* Header */}
       <div className="bg-white dark:bg-slate-900 border-b border-slate-100 dark:border-slate-800 px-4 py-4 flex items-center justify-between shrink-0">
         <button onClick={() => router.back()} className="text-xl font-bold p-1 text-slate-400 hover:text-slate-900 dark:hover:text-white">
@@ -99,7 +99,7 @@ export default function DetailPage({ params }: { params: { id: string } }) {
         </button>
       </div>
 
-      <div className="flex-1 space-y-5 pb-6">
+      <div className="flex-1 space-y-5 pb-6 overflow-y-auto">
         {/* Photo view */}
         {entry.photo && (
           <div className="relative bg-slate-950 aspect-video overflow-hidden shrink-0">

@@ -33,7 +33,7 @@ export default function FeedbackPage() {
   };
 
   return (
-    <div className="h-full flex flex-col bg-slate-55 dark:bg-slate-900 overflow-y-auto">
+    <div className="h-full flex flex-col bg-slate-55 dark:bg-slate-900 overflow-hidden">
       {/* Header */}
       <div className="bg-white dark:bg-slate-900 border-b border-slate-100 dark:border-slate-800 px-4 py-4 flex items-center justify-between shrink-0">
         <button onClick={() => router.back()} className="text-xl font-bold p-1 text-slate-400 hover:text-slate-900 dark:hover:text-white">
@@ -43,7 +43,7 @@ export default function FeedbackPage() {
         <div className="w-6" />
       </div>
 
-      <div className="flex-1 px-5 py-6">
+      <div className="flex-1 px-5 py-6 overflow-y-auto">
         <form onSubmit={handleSubmit} className="space-y-6">
           {/* Header Summary */}
           <div>

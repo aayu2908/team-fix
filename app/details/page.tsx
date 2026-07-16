@@ -94,7 +94,7 @@ export default function DetailsPage() {
   };
 
   return (
-    <div className="h-full flex flex-col bg-slate-50 dark:bg-slate-900 overflow-y-auto">
+    <div className="h-full flex flex-col bg-slate-50 dark:bg-slate-900 overflow-hidden">
       {/* Header */}
       <div className="bg-white dark:bg-slate-900 border-b border-slate-100 dark:border-slate-800 px-4 py-4 flex items-center justify-between shrink-0">
         <button onClick={() => router.back()} className="text-xl font-bold p-1 text-slate-400 hover:text-slate-900 dark:hover:text-white">
@@ -113,7 +113,7 @@ export default function DetailsPage() {
       </div>
 
       {/* Form Area */}
-      <div className="flex-1 px-5 py-6 space-y-6">
+      <div className="flex-1 px-5 py-6 space-y-6 overflow-y-auto">
         <div className="bg-white dark:bg-slate-800 border border-slate-100 dark:border-slate-700 p-4 rounded-2xl flex items-center gap-3 shadow-sm shrink-0">
           <img src={diagnosis.currentPhoto} alt="Failure preview" className="w-12 h-12 object-cover rounded-lg bg-slate-100 shrink-0" />
           <div>

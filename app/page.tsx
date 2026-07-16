@@ -210,7 +210,7 @@ export default function Home() {
         </div>
       ) : (
         /* Home/Gallery View Dashboard */
-        <div className="h-full flex flex-col bg-slate-55 dark:bg-slate-900 overflow-y-auto">
+        <div className="h-full flex flex-col bg-slate-55 dark:bg-slate-900 overflow-hidden">
           {/* Header */}
           <div className="bg-gradient-to-br from-blue-600 via-blue-700 to-indigo-800 text-white px-6 py-8 relative overflow-hidden shrink-0">
             <div className="absolute right-0 bottom-0 translate-y-6 translate-x-6 w-32 h-32 bg-white/10 rounded-full blur-xl" />
@@ -244,7 +244,7 @@ export default function Home() {
             </div>
           </div>
 
-          <div className="flex-1 px-5 py-6 space-y-6">
+          <div className="flex-1 px-5 py-6 space-y-6 overflow-y-auto">
             {/* Main CTA: Start New Diagnosis */}
             <div className="bg-white dark:bg-slate-800 rounded-2xl shadow-sm border border-slate-100 dark:border-slate-700 p-5 relative overflow-hidden transition-all hover:shadow-md hover:scale-[1.01] z-0">
               <div className="absolute right-4 bottom-4 text-slate-200/60 dark:text-slate-750/30 select-none pointer-events-none -z-10">

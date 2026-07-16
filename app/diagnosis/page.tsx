@@ -213,7 +213,7 @@ export default function DiagnosisPage() {
   }
 
   return (
-    <div className="h-full flex flex-col bg-slate-50 dark:bg-slate-900 overflow-y-auto">
+    <div className="h-full flex flex-col bg-slate-50 dark:bg-slate-900 overflow-hidden">
       {/* Toast Alert */}
       {toastMessage && (
         <div className="fixed top-4 left-1/2 -translate-x-1/2 bg-slate-900 border border-slate-700 text-white text-xs font-bold px-4 py-3 rounded-full shadow-lg z-50 flex items-center gap-2">
@@ -231,7 +231,7 @@ export default function DiagnosisPage() {
         <div className="w-6" />
       </div>
 
-      <div className="flex-1 space-y-5 pb-6">
+      <div className="flex-1 space-y-5 pb-6 overflow-y-auto">
         {/* Photo Viewfinder */}
         {diagnosisContext.currentPhoto && (
           <div className="relative bg-slate-950 aspect-video overflow-hidden shrink-0">
