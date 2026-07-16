@@ -68,6 +68,30 @@ if (!fs.existsSync(screenshotDir)) fs.mkdirSync(screenshotDir);
     await page.screenshot({ path: path.join(screenshotDir, '01c-home-gallery-fr.png') });
     console.log('   ✓ Switched UI language to French (Français)');
 
+    // Switch to Hindi
+    await page.click('.language-switcher-btn');
+    await page.waitForTimeout(300);
+    await page.click('text=हिन्दी (Hindi)');
+    await page.waitForTimeout(500);
+    await page.screenshot({ path: path.join(screenshotDir, '01d-home-gallery-hi.png') });
+    console.log('   ✓ Switched UI language to Hindi (हिन्दी)');
+
+    // Switch to Tamil
+    await page.click('.language-switcher-btn');
+    await page.waitForTimeout(300);
+    await page.click('text=தமிழ் (Tamil)');
+    await page.waitForTimeout(500);
+    await page.screenshot({ path: path.join(screenshotDir, '01e-home-gallery-ta.png') });
+    console.log('   ✓ Switched UI language to Tamil (தமிழ்)');
+
+    // Switch to Telugu
+    await page.click('.language-switcher-btn');
+    await page.waitForTimeout(300);
+    await page.click('text=తెలుగు (Telugu)');
+    await page.waitForTimeout(500);
+    await page.screenshot({ path: path.join(screenshotDir, '01f-home-gallery-te.png') });
+    console.log('   ✓ Switched UI language to Telugu (తెలుగు)');
+
     // Switch back to English to complete E2E flow
     await page.click('.language-switcher-btn');
     await page.waitForTimeout(300);

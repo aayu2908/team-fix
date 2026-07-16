@@ -376,9 +376,12 @@ export default function Home() {
               </button>
             </div>
 
-            <div className="space-y-2">
+            <div className="space-y-2 max-h-[220px] overflow-y-auto pr-1">
               {[
-                { code: 'en', name: 'English', desc: 'English UI Translation' },
+                { code: 'en', name: 'English', desc: 'English UI' },
+                { code: 'hi', name: 'हिन्दी (Hindi)', desc: 'हिंदी अनुवाद' },
+                { code: 'ta', name: 'தமிழ் (Tamil)', desc: 'தமிழ் மொழிபெயர்ப்பு' },
+                { code: 'te', name: 'తెలుగు (Telugu)', desc: 'తెలుగు అనువాదం' },
                 { code: 'es', name: 'Español', desc: 'Traducción en Español' },
                 { code: 'fr', name: 'Français', desc: 'Traduction en Français' }
               ].map((lang) => {
@@ -390,7 +393,7 @@ export default function Home() {
                       setLanguage(lang.code);
                       setIsLanguageModalOpen(false);
                     }}
-                    className={`w-full p-4 rounded-xl text-xs font-bold transition-all text-left border flex items-center justify-between active:scale-98 ${
+                    className={`w-full p-3.5 rounded-xl text-xs font-bold transition-all text-left border flex items-center justify-between active:scale-98 ${
                       isSelected
                         ? 'bg-blue-600 text-white border-blue-600 shadow-md'
                         : 'bg-slate-50 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-750'
