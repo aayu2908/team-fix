@@ -216,31 +216,40 @@ export default function Home() {
             <div className="absolute right-0 bottom-0 translate-y-6 translate-x-6 w-32 h-32 bg-white/10 rounded-full blur-xl" />
             <div className="absolute left-1/4 top-0 -translate-y-8 w-24 h-24 bg-blue-500/20 rounded-full blur-lg" />
             
-            <div className="flex justify-between items-start">
-              <div>
-                <h1 className="text-3xl font-extrabold tracking-tight">{t('title')}</h1>
-                <p className="text-blue-100 text-sm mt-1">{t('subtitle')}</p>
+            {/* User Profile Bar */}
+            <div className="flex items-center justify-between mb-5 relative z-10">
+              <div className="flex items-center gap-3">
+                {/* Avatar with Aurora Ring */}
+                <div className="w-9 h-9 rounded-full bg-gradient-to-tr from-amber-400 via-pink-500 to-purple-600 p-[1.5px] shadow-md transition-transform active:scale-95 cursor-pointer">
+                  <img 
+                    src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=100&fit=crop&q=80" 
+                    alt="Profile Avatar" 
+                    className="w-full h-full object-cover rounded-full border border-white/10" 
+                  />
+                </div>
+                <div>
+                  <p className="text-[9px] text-blue-200/90 font-bold uppercase tracking-wider">Welcome back</p>
+                  <h3 className="text-xs font-black text-white/90">Aayush Sharma</h3>
+                </div>
               </div>
               
               <div className="flex items-center gap-2">
                 {/* 🌐 Language Switcher Button */}
                 <button
                   onClick={() => setIsLanguageModalOpen(true)}
-                  className="language-switcher-btn bg-white/15 hover:bg-white/25 text-white p-2 rounded-xl border border-white/15 transition-all flex items-center justify-center shrink-0"
+                  className="language-switcher-btn bg-white/15 hover:bg-white/25 text-white p-2 rounded-xl border border-white/15 transition-all flex items-center justify-center shrink-0 shadow-sm"
                   title={t('selectLanguage')}
                 >
-                  <GlobeIcon size={14} />
-                  <span className="text-[10px] font-black ml-1 uppercase">{language}</span>
-                </button>
-
-                <button
-                  onClick={resetOnboarding}
-                  className="bg-white/10 hover:bg-white/20 text-white/90 text-[10px] font-bold px-2.5 py-1.5 rounded-lg border border-white/10 transition-colors"
-                  title={t('helpTour')}
-                >
-                  {t('helpTour')}
+                  <GlobeIcon size={13} />
+                  <span className="text-[9px] font-black ml-1 uppercase">{language}</span>
                 </button>
               </div>
+            </div>
+
+            {/* Title & Subtitle */}
+            <div className="relative z-10">
+              <h1 className="text-2xl font-black tracking-tight">{t('title')}</h1>
+              <p className="text-blue-100 text-xs mt-1 leading-relaxed max-w-[85%]">{t('subtitle')}</p>
             </div>
           </div>
 
