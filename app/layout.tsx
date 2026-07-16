@@ -22,7 +22,7 @@ export default function RootLayout({
   return (
     <html lang="en" className="h-full">
       <body className="bg-slate-100 dark:bg-slate-950 flex justify-center items-center h-full overflow-hidden text-slate-800 font-sans">
-        <div className="w-full h-full md:w-[360px] md:h-[800px] bg-white dark:bg-slate-900 md:rounded-[36px] md:shadow-2xl md:border-[12px] md:border-slate-800 dark:md:border-slate-805 overflow-hidden relative flex flex-col">
+        <div className="w-full h-full md:w-[405px] md:h-[900px] bg-white dark:bg-slate-900 md:rounded-[36px] md:shadow-2xl md:border-[12px] md:border-slate-800 dark:md:border-slate-805 overflow-hidden relative flex flex-col">
           {/* Android Status Bar simulation on desktop */}
           <div className="hidden md:flex justify-between items-center px-4 py-2 bg-slate-950 text-white/90 text-[10px] font-bold select-none relative shrink-0">
             <span>9:41</span>
