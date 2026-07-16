@@ -141,7 +141,7 @@ export default function CameraPage() {
   };
 
   return (
-    <div className="h-full flex flex-col bg-slate-950 text-white relative">
+    <div className="w-full h-full flex flex-col bg-slate-950 text-white relative">
       <canvas ref={canvasRef} className="hidden" />
       <input
         type="file"

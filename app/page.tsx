@@ -210,7 +210,7 @@ export default function Home() {
         </div>
       ) : (
         /* Home/Gallery View Dashboard */
-        <div className="h-full flex flex-col bg-slate-55 dark:bg-slate-900 overflow-hidden">
+        <div className="w-full h-full flex flex-col bg-slate-55 dark:bg-slate-900 overflow-hidden">
           {/* Header */}
           <div className="bg-gradient-to-br from-blue-600 via-blue-700 to-indigo-800 text-white px-6 py-8 relative overflow-hidden shrink-0">
             <div className="absolute right-0 bottom-0 translate-y-6 translate-x-6 w-32 h-32 bg-white/10 rounded-full blur-xl" />
