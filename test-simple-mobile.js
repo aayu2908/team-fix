@@ -8,7 +8,7 @@ if (!fs.existsSync(screenshotDir)) fs.mkdirSync(screenshotDir);
 (async () => {
   const browser = await chromium.launch();
   const context = await browser.newContext({
-    viewport: { width: 375, height: 812 },
+    viewport: { width: 360, height: 800 },
     deviceScaleFactor: 1,
   });
   const page = await context.newPage();
