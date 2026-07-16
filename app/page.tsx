@@ -117,27 +117,27 @@ export default function Home() {
       {/* 🚀 Splash Screen Overlay */}
       {showSplash && (
         <div 
-          className={`absolute inset-0 z-50 flex flex-col items-center justify-between py-20 px-6 bg-gradient-to-b from-slate-950 via-blue-950 to-slate-950 text-white ${
+          className={`absolute inset-0 z-50 flex flex-col items-center justify-between py-20 px-6 bg-gradient-to-b from-slate-950 via-slate-900 to-slate-950 text-white ${
             isSplashFading ? 'splash-exit' : ''
           }`}
         >
           <div /> {/* Spacer */}
           <div className="flex flex-col items-center space-y-5">
             {/* Glowing Wrench & Sparkle Icon Logo */}
-            <div className="w-20 h-20 rounded-[28px] bg-gradient-to-tr from-blue-600 to-indigo-700 flex items-center justify-center shadow-lg shadow-blue-500/20 animate-pulse-glow border border-blue-400/20">
+            <div className="w-20 h-20 rounded-[28px] bg-gradient-to-tr from-blue-600 to-blue-700 flex items-center justify-center shadow-lg shadow-blue-600/20 animate-pulse-glow border border-blue-500/20">
               <SparklesIcon size={38} className="text-white" />
             </div>
             <div className="text-center opacity-0 animate-slide-up-fade">
-              <h1 className="text-3xl font-extrabold tracking-tight bg-gradient-to-r from-blue-400 via-indigo-200 to-emerald-400 bg-clip-text text-transparent">
+              <h1 className="text-3xl font-extrabold tracking-tight bg-gradient-to-r from-blue-200 via-blue-100 to-emerald-500 bg-clip-text text-transparent">
                 Fix It AI
               </h1>
-              <p className="text-[10px] text-blue-300/60 tracking-widest uppercase font-black mt-1.5">
+              <p className="text-[10px] text-blue-100/50 tracking-widest uppercase font-black mt-1.5">
                 Intelligent Home Assistant
               </p>
             </div>
           </div>
           <div className="flex flex-col items-center space-y-2 opacity-50">
-            <div className="w-8 h-8 border-2 border-blue-500/30 border-t-blue-500 rounded-full animate-spin" />
+            <div className="w-8 h-8 border-2 border-blue-200/20 border-t-blue-600 rounded-full animate-spin" />
             <span className="text-[9px] text-slate-500 font-bold uppercase tracking-wider mt-1">v1.1.0</span>
           </div>
         </div>
