@@ -23,7 +23,7 @@ export default function DetailPage({ params }: { params: Promise<{ id: string }>
 
   if (!entry) {
     return (
-      <div className="h-full flex items-center justify-center bg-slate-55 dark:bg-slate-900 p-6 text-center">
+      <div className="h-full flex items-center justify-center bg-slate-50 dark:bg-slate-900 p-6 text-center">
         <div className="space-y-4">
           <div className="text-slate-350 dark:text-slate-650 flex justify-center">
             <FeedbackIcon size={48} />
@@ -85,7 +85,7 @@ export default function DetailPage({ params }: { params: Promise<{ id: string }>
   );
 
   return (
-    <div className="w-full h-full flex flex-col bg-slate-55 dark:bg-slate-900 overflow-hidden">
+    <div className="w-full h-full flex flex-col bg-slate-50 dark:bg-slate-900 overflow-hidden">
       {/* Header */}
       <div className="bg-white dark:bg-slate-900 border-b border-slate-100 dark:border-slate-800 px-4 py-4 flex items-center justify-between shrink-0">
         <button onClick={() => router.back()} className="text-xl font-bold p-1 text-slate-400 hover:text-slate-900 dark:hover:text-white">

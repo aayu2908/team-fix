@@ -23,8 +23,7 @@ export default function RootLayout({
     <html lang="en" className="h-full">
       <body className="bg-slate-100 dark:bg-slate-950 flex justify-center items-center h-full overflow-hidden text-slate-800 font-sans">
         <div 
-          className="w-full h-full sm:w-[393px] sm:h-auto sm:max-h-[92vh] bg-white dark:bg-slate-900 sm:rounded-[44px] sm:shadow-2xl sm:border-[12px] sm:border-slate-800 dark:sm:border-slate-805 overflow-hidden relative flex flex-col mx-auto shrink-0"
-          style={{ aspectRatio: '393 / 852' }}
+          className="w-full h-full sm:w-[393px] sm:h-[852px] bg-white dark:bg-slate-900 sm:rounded-[44px] sm:shadow-2xl sm:border-[12px] sm:border-slate-800 dark:sm:border-slate-805 overflow-hidden relative flex flex-col mx-auto shrink-0"
         >
           {/* iOS Status Bar simulation with Dynamic Island */}
           <div className="hidden sm:flex justify-between items-center px-6 py-3.5 bg-slate-950 text-white/90 text-[11px] font-semibold select-none relative shrink-0">

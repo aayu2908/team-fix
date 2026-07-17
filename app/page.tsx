@@ -210,7 +210,7 @@ export default function Home() {
         </div>
       ) : (
         /* Home/Gallery View Dashboard */
-        <div className="w-full h-full flex flex-col bg-slate-55 dark:bg-slate-900 overflow-hidden">
+        <div className="w-full h-full flex flex-col bg-slate-50 dark:bg-slate-900 overflow-hidden">
           {/* Header */}
           <div className="bg-gradient-to-br from-blue-600 via-blue-700 to-indigo-800 text-white px-6 py-8 relative overflow-hidden shrink-0">
             <div className="absolute right-0 bottom-0 translate-y-6 translate-x-6 w-32 h-32 bg-white/10 rounded-full blur-xl" />
@@ -310,7 +310,7 @@ export default function Home() {
                 <div className="space-y-3">
                   {recentHistory.map((entry) => (
                     <Link key={entry.id} href={`/detail/${entry.id}`} className="block">
-                      <div className="bg-white dark:bg-slate-800 rounded-xl border border-slate-100 dark:border-slate-700 p-3 flex gap-3 items-center hover:bg-slate-55 dark:hover:bg-slate-755 transition-colors shadow-sm animate-fade-in">
+                      <div className="bg-white dark:bg-slate-800 rounded-xl border border-slate-100 dark:border-slate-700 p-3 flex gap-3 items-center hover:bg-slate-50 dark:hover:bg-slate-755 transition-colors shadow-sm animate-fade-in">
                         <img
                           src={entry.photo}
                           alt={entry.diagnosis.issue}

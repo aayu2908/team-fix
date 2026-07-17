@@ -37,7 +37,7 @@ export default function HistoryPage() {
   };
 
   return (
-    <div className="w-full h-full flex flex-col bg-slate-55 dark:bg-slate-900 overflow-hidden">
+    <div className="w-full h-full flex flex-col bg-slate-50 dark:bg-slate-900 overflow-hidden">
       {/* Header */}
       <div className="bg-white dark:bg-slate-900 border-b border-slate-100 dark:border-slate-800 px-4 py-4 flex items-center justify-between shrink-0">
         <button onClick={() => router.push('/')} className="text-xl font-bold p-1 text-slate-400 hover:text-slate-900 dark:hover:text-white">
@@ -63,7 +63,7 @@ export default function HistoryPage() {
             {history.map((entry) => (
               <div 
                 key={entry.id} 
-                className="bg-white dark:bg-slate-800 rounded-2xl border border-slate-200 dark:border-slate-700 p-3.5 flex gap-3 items-center hover:bg-slate-55 dark:hover:bg-slate-750/30 transition-colors shadow-sm relative group animate-fade-in"
+                className="bg-white dark:bg-slate-800 rounded-2xl border border-slate-200 dark:border-slate-700 p-3.5 flex gap-3 items-center hover:bg-slate-50 dark:hover:bg-slate-750/30 transition-colors shadow-sm relative group animate-fade-in"
               >
                 {/* Clicking item navigates to detail */}
                 <Link href={`/detail/${entry.id}`} className="flex-1 flex gap-3 items-center min-w-0">
