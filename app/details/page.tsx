@@ -251,55 +251,49 @@ export default function DetailsPage() {
 
           {/* User observations explanation input with voice */}
           <div className="space-y-3 pt-2 pb-6">
-            <div className="flex items-center justify-between">
-              <label className="block text-xs font-bold text-slate-400 dark:text-slate-500 uppercase tracking-wider">
-                Explain progress or notes (Optional)
-              </label>
-              {speechSupported && (
-                <button
-                  onClick={toggleListening}
-                  className={`flex items-center gap-1.5 px-3 py-1.5 rounded-full text-[10px] font-bold uppercase tracking-wider transition-all active:scale-95 ${
-                    isListening 
-                      ? 'bg-red-500 text-white shadow-md shadow-red-500/30 animate-pulse' 
-                      : 'bg-blue-50 dark:bg-slate-800 text-blue-600 dark:text-blue-400 border border-blue-200 dark:border-slate-700 hover:bg-blue-100 dark:hover:bg-slate-750'
-                  }`}
-                >
-                  {isListening ? (
-                    <>
-                      <MicrophoneOffIcon size={12} />
-                      <span>Stop</span>
-                    </>
-                  ) : (
-                    <>
-                      <MicrophoneIcon size={12} />
-                      <span>Voice</span>
-                    </>
-                  )}
-                </button>
-              )}
-            </div>
-
-            {/* Listening indicator */}
-            {isListening && (
-              <div className="flex items-center gap-2 px-3 py-2 bg-red-50 dark:bg-red-950/20 border border-red-200 dark:border-red-900/30 rounded-xl">
-                <div className="flex items-center gap-1">
-                  <span className="w-1.5 h-1.5 bg-red-500 rounded-full animate-pulse" />
-                  <span className="w-1.5 h-3 bg-red-400 rounded-full animate-pulse" style={{ animationDelay: '150ms' }} />
-                  <span className="w-1.5 h-2 bg-red-500 rounded-full animate-pulse" style={{ animationDelay: '300ms' }} />
-                  <span className="w-1.5 h-4 bg-red-400 rounded-full animate-pulse" style={{ animationDelay: '100ms' }} />
-                  <span className="w-1.5 h-2 bg-red-500 rounded-full animate-pulse" style={{ animationDelay: '250ms' }} />
-                </div>
-                <span className="text-[10px] font-bold text-red-600 dark:text-red-400 uppercase tracking-wider">Listening...</span>
-              </div>
-            )}
-
+            <label className="block text-xs font-bold text-slate-400 dark:text-slate-500 uppercase tracking-wider">
+              Explain progress or notes (Optional)
+            </label>
             <div className="aurora-border-glow">
-              <textarea
-                value={explanation}
-                onChange={(e) => setExplanation(e.target.value)}
-                placeholder={isListening ? "Speak now... your words will appear here" : "Describe your progress, soil wetness, climate details, fabric type, or steps already tried..."}
-                className="aurora-input min-h-[90px] resize-none"
-              />
+              <div className="aurora-input relative" style={{ padding: 0 }}>
+                <textarea
+                  value={explanation}
+                  onChange={(e) => setExplanation(e.target.value)}
+                  placeholder={isListening ? "Speak now... your words will appear here" : "Describe your progress, soil wetness, climate details, fabric type, or steps already tried..."}
+                  className="w-full min-h-[90px] resize-none bg-transparent outline-none border-none text-[13px] font-inherit p-3 pr-12"
+                  style={{ fontFamily: 'inherit' }}
+                />
+                {/* Mic button inside the chat box */}
+                {speechSupported && (
+                  <button
+                    onClick={toggleListening}
+                    className={`absolute right-2.5 bottom-2.5 w-8 h-8 rounded-full flex items-center justify-center transition-all active:scale-90 ${
+                      isListening
+                        ? 'aurora-mic-active shadow-lg'
+                        : 'aurora-mic-idle hover:scale-110'
+                    }`}
+                    title={isListening ? 'Stop recording' : 'Voice input'}
+                  >
+                    {isListening ? (
+                      <MicrophoneOffIcon size={15} className="text-white" />
+                    ) : (
+                      <MicrophoneIcon size={15} className="text-white" />
+                    )}
+                  </button>
+                )}
+
+                {/* Listening waveform inside the box */}
+                {isListening && (
+                  <div className="absolute left-3 bottom-3 flex items-end gap-[3px]">
+                    <span className="w-[3px] h-2 rounded-full animate-pulse" style={{ backgroundColor: '#8C4F2B' }} />
+                    <span className="w-[3px] h-3.5 rounded-full animate-pulse" style={{ backgroundColor: '#3F7A5C', animationDelay: '150ms' }} />
+                    <span className="w-[3px] h-2.5 rounded-full animate-pulse" style={{ backgroundColor: '#8C4F2B', animationDelay: '300ms' }} />
+                    <span className="w-[3px] h-4 rounded-full animate-pulse" style={{ backgroundColor: '#3F7A5C', animationDelay: '100ms' }} />
+                    <span className="w-[3px] h-2 rounded-full animate-pulse" style={{ backgroundColor: '#8C4F2B', animationDelay: '250ms' }} />
+                    <span className="text-[9px] font-bold uppercase tracking-wider ml-1.5" style={{ color: '#8C4F2B' }}>Listening</span>
+                  </div>
+                )}
+              </div>
             </div>
           </div>
         </div>

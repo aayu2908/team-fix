@@ -196,6 +196,28 @@ body {
   animation: aurora-border 3s ease infinite; /* speed up on focus! */
 }
 
+/* Aurora Mic Button Styles */
+.aurora-mic-idle {
+  background: linear-gradient(135deg, #8C4F2B, #3F7A5C);
+  box-shadow: 0 2px 8px rgba(140, 79, 43, 0.3);
+}
 
+.aurora-mic-active {
+  background: linear-gradient(270deg, #8C4F2B, #3F7A5C, #8C4F2B);
+  background-size: 300% 300%;
+  animation: aurora-border 2s ease infinite, aurora-mic-pulse 1.2s ease-in-out infinite;
+  box-shadow: 0 0 12px rgba(140, 79, 43, 0.5), 0 0 24px rgba(63, 122, 92, 0.3);
+}
+
+@keyframes aurora-mic-pulse {
+  0%, 100% {
+    transform: scale(1);
+    box-shadow: 0 0 12px rgba(140, 79, 43, 0.5), 0 0 24px rgba(63, 122, 92, 0.3);
+  }
+  50% {
+    transform: scale(1.1);
+    box-shadow: 0 0 18px rgba(140, 79, 43, 0.7), 0 0 32px rgba(63, 122, 92, 0.5);
+  }
+}
 
 
