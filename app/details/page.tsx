@@ -1,8 +1,9 @@
 'use client';
 
-import { useState } from 'react';
+import { useState, useRef, useEffect, useCallback } from 'react';
 import { useRouter } from 'next/navigation';
 import { useDiagnosis } from '@/context/DiagnosisContext';
+import { MicrophoneIcon, MicrophoneOffIcon } from '@/components/Icons';
 
 interface QuestionSchema {
   id: string;
@@ -64,11 +65,108 @@ const categoryQuestions: { [key: string]: QuestionSchema[] } = {
   ]
 };
 
+// Extend Window interface for SpeechRecognition
+interface SpeechRecognitionEvent {
+  results: SpeechRecognitionResultList;
+  resultIndex: number;
+}
+
+interface SpeechRecognitionErrorEvent {
+  error: string;
+}
+
 export default function DetailsPage() {
   const router = useRouter();
   const diagnosis = useDiagnosis();
   const [answers, setAnswers] = useState<{ [key: string]: string }>({});
   const [explanation, setExplanation] = useState('');
+  
+  // Voice transcription state
+  const [isListening, setIsListening] = useState(false);
+  const [speechSupported, setSpeechSupported] = useState(false);
+  const recognitionRef = useRef<ReturnType<typeof createRecognition> | null>(null);
+
+  // Check browser support on mount
+  useEffect(() => {
+    const SpeechRecognition = (window as unknown as Record<string, unknown>).SpeechRecognition || (window as unknown as Record<string, unknown>).webkitSpeechRecognition;
+    setSpeechSupported(!!SpeechRecognition);
+  }, []);
+
+  function createRecognition() {
+    const SpeechRecognition = (window as unknown as Record<string, unknown>).SpeechRecognition || (window as unknown as Record<string, unknown>).webkitSpeechRecognition;
+    if (!SpeechRecognition) return null;
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    const recognition = new (SpeechRecognition as any)();
+    recognition.continuous = true;
+    recognition.interimResults = true;
+    recognition.lang = 'en-US';
+    return recognition;
+  }
+
+  const stopListening = useCallback(() => {
+    if (recognitionRef.current) {
+      recognitionRef.current.stop();
+      recognitionRef.current = null;
+    }
+    setIsListening(false);
+  }, []);
+
+  const startListening = useCallback(() => {
+    const recognition = createRecognition();
+    if (!recognition) return;
+
+    recognitionRef.current = recognition;
+    let finalTranscript = '';
+
+    recognition.onresult = (event: SpeechRecognitionEvent) => {
+      let interimTranscript = '';
+      for (let i = event.resultIndex; i < event.results.length; i++) {
+        const transcript = event.results[i][0].transcript;
+        if (event.results[i].isFinal) {
+          finalTranscript += transcript + ' ';
+        } else {
+          interimTranscript = transcript;
+        }
+      }
+      // Append transcribed text to existing explanation
+      setExplanation(prev => {
+        const base = prev.trim();
+        const newText = (finalTranscript + interimTranscript).trim();
+        if (!base) return newText;
+        return base + ' ' + newText;
+      });
+    };
+
+    recognition.onerror = (event: SpeechRecognitionErrorEvent) => {
+      console.error('Speech recognition error:', event.error);
+      stopListening();
+    };
+
+    recognition.onend = () => {
+      setIsListening(false);
+      recognitionRef.current = null;
+    };
+
+    recognition.start();
+    setIsListening(true);
+  }, [stopListening]);
+
+  const toggleListening = useCallback(() => {
+    if (isListening) {
+      stopListening();
+    } else {
+      startListening();
+    }
+  }, [isListening, startListening, stopListening]);
+
+  // Cleanup on unmount
+  useEffect(() => {
+    return () => {
+      if (recognitionRef.current) {
+        recognitionRef.current.stop();
+      }
+    };
+  }, []);
 
   if (!diagnosis.currentPhoto) {
     router.push('/camera');
@@ -84,6 +182,7 @@ export default function DetailsPage() {
 
   const handleSubmit = () => {
     if (isComplete) {
+      stopListening();
       const finalAnswers = { ...answers };
       if (explanation.trim()) {
         finalAnswers['observations'] = explanation;
@@ -150,16 +249,55 @@ export default function DetailsPage() {
             </div>
           ))}
 
-          {/* User observations explanation input */}
+          {/* User observations explanation input with voice */}
           <div className="space-y-3 pt-2 pb-6">
-            <label className="block text-xs font-bold text-slate-400 dark:text-slate-500 uppercase tracking-wider">
-              Explain progress or notes (Optional)
-            </label>
+            <div className="flex items-center justify-between">
+              <label className="block text-xs font-bold text-slate-400 dark:text-slate-500 uppercase tracking-wider">
+                Explain progress or notes (Optional)
+              </label>
+              {speechSupported && (
+                <button
+                  onClick={toggleListening}
+                  className={`flex items-center gap-1.5 px-3 py-1.5 rounded-full text-[10px] font-bold uppercase tracking-wider transition-all active:scale-95 ${
+                    isListening 
+                      ? 'bg-red-500 text-white shadow-md shadow-red-500/30 animate-pulse' 
+                      : 'bg-blue-50 dark:bg-slate-800 text-blue-600 dark:text-blue-400 border border-blue-200 dark:border-slate-700 hover:bg-blue-100 dark:hover:bg-slate-750'
+                  }`}
+                >
+                  {isListening ? (
+                    <>
+                      <MicrophoneOffIcon size={12} />
+                      <span>Stop</span>
+                    </>
+                  ) : (
+                    <>
+                      <MicrophoneIcon size={12} />
+                      <span>Voice</span>
+                    </>
+                  )}
+                </button>
+              )}
+            </div>
+
+            {/* Listening indicator */}
+            {isListening && (
+              <div className="flex items-center gap-2 px-3 py-2 bg-red-50 dark:bg-red-950/20 border border-red-200 dark:border-red-900/30 rounded-xl">
+                <div className="flex items-center gap-1">
+                  <span className="w-1.5 h-1.5 bg-red-500 rounded-full animate-pulse" />
+                  <span className="w-1.5 h-3 bg-red-400 rounded-full animate-pulse" style={{ animationDelay: '150ms' }} />
+                  <span className="w-1.5 h-2 bg-red-500 rounded-full animate-pulse" style={{ animationDelay: '300ms' }} />
+                  <span className="w-1.5 h-4 bg-red-400 rounded-full animate-pulse" style={{ animationDelay: '100ms' }} />
+                  <span className="w-1.5 h-2 bg-red-500 rounded-full animate-pulse" style={{ animationDelay: '250ms' }} />
+                </div>
+                <span className="text-[10px] font-bold text-red-600 dark:text-red-400 uppercase tracking-wider">Listening...</span>
+              </div>
+            )}
+
             <div className="aurora-border-glow">
               <textarea
                 value={explanation}
                 onChange={(e) => setExplanation(e.target.value)}
-                placeholder="Describe your progress, soil wetness, climate details, fabric type, or steps already tried..."
+                placeholder={isListening ? "Speak now... your words will appear here" : "Describe your progress, soil wetness, climate details, fabric type, or steps already tried..."}
                 className="aurora-input min-h-[90px] resize-none"
               />
             </div>
