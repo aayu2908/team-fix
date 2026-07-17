@@ -23,11 +23,11 @@ export default function RootLayout({
     <html lang="en" className="h-full">
       <body className="bg-slate-100 dark:bg-slate-950 flex justify-center items-center h-full overflow-hidden text-slate-800 font-sans">
         <div 
-          className="w-full h-full md:h-[92vh] md:max-h-[852px] md:w-auto bg-white dark:bg-slate-900 md:rounded-[44px] md:shadow-2xl md:border-[12px] md:border-slate-800 dark:md:border-slate-805 overflow-hidden relative flex flex-col mx-auto shrink-0"
+          className="w-full h-full sm:h-[92vh] sm:max-h-[852px] sm:w-auto bg-white dark:bg-slate-900 sm:rounded-[44px] sm:shadow-2xl sm:border-[12px] sm:border-slate-800 dark:sm:border-slate-805 overflow-hidden relative flex flex-col mx-auto shrink-0"
           style={{ aspectRatio: '393 / 852' }}
         >
           {/* iOS Status Bar simulation with Dynamic Island */}
-          <div className="hidden md:flex justify-between items-center px-6 py-3.5 bg-slate-950 text-white/90 text-[11px] font-semibold select-none relative shrink-0">
+          <div className="hidden sm:flex justify-between items-center px-6 py-3.5 bg-slate-950 text-white/90 text-[11px] font-semibold select-none relative shrink-0">
             <span>9:41</span>
             
             {/* Dynamic Island */}
@@ -65,7 +65,7 @@ export default function RootLayout({
           </div>
           
           {/* iOS Home Indicator simulation */}
-          <div className="hidden md:block py-3 bg-white dark:bg-slate-900 text-center shrink-0 border-t border-slate-100 dark:border-slate-850">
+          <div className="hidden sm:block py-3 bg-white dark:bg-slate-900 text-center shrink-0 border-t border-slate-100 dark:border-slate-850">
             <div className="w-32 h-1 bg-slate-300 dark:bg-slate-700 rounded-full mx-auto" />
           </div>
         </div>
