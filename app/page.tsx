@@ -254,15 +254,45 @@ export default function Home() {
           </div>
 
           <div className="flex-1 px-5 py-6 space-y-6 overflow-y-auto">
-            {/* Main CTA: Start New Diagnosis */}
-            <div className="bg-white dark:bg-slate-800 rounded-2xl shadow-sm border border-slate-100 dark:border-slate-700 p-5 relative overflow-hidden transition-all hover:shadow-md hover:scale-[1.01] z-0">
-              <h2 className="text-lg font-bold text-slate-950 dark:text-white">{t('wrong')}</h2>
-              <p className="text-slate-500 dark:text-slate-400 text-xs mt-1 mb-5 max-w-[80%]">
-                {t('cameraDesc')}
-              </p>
+            {/* Interactive Live Diagnostic Scanner Widget */}
+            <div className="bg-white dark:bg-slate-800 rounded-2xl shadow-sm border border-slate-100 dark:border-slate-700 p-5 relative overflow-hidden transition-all z-0">
+              {/* Header inside widget */}
+              <div className="flex justify-between items-center mb-3">
+                <h2 className="text-[11px] font-extrabold uppercase tracking-widest text-slate-400 dark:text-slate-500">
+                  AI Viewfinder
+                </h2>
+                <div className="flex items-center gap-1.5 bg-emerald-50 dark:bg-emerald-950/30 px-2 py-0.5 rounded-full border border-emerald-200/30">
+                  <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-ping" />
+                  <span className="text-[9px] font-bold text-emerald-600 dark:text-emerald-400 uppercase tracking-wider">
+                    Scanner Online
+                  </span>
+                </div>
+              </div>
+
+              {/* Viewfinder Window */}
+              <div className="relative w-full h-[120px] rounded-xl bg-slate-950/5 dark:bg-slate-950/40 border border-slate-200/50 dark:border-slate-850/50 overflow-hidden flex flex-col justify-center items-center mb-4">
+                {/* Viewfinder brackets */}
+                <div className="absolute top-2.5 left-2.5 w-3 h-3 border-t-2 border-l-2 border-slate-400/45 rounded-tl-[2px]" />
+                <div className="absolute top-2.5 right-2.5 w-3 h-3 border-t-2 border-r-2 border-slate-400/45 rounded-tr-[2px]" />
+                <div className="absolute bottom-2.5 left-2.5 w-3 h-3 border-b-2 border-l-2 border-slate-400/45 rounded-bl-[2px]" />
+                <div className="absolute bottom-2.5 right-2.5 w-3 h-3 border-b-2 border-r-2 border-slate-400/45 rounded-br-[2px]" />
+
+                {/* Laser scan line overlay */}
+                <div className="absolute left-4 right-4 h-0.5 bg-gradient-to-r from-transparent via-[#8C4F2B] to-transparent animate-scan z-10 shadow-[0_0_8px_#8C4F2B]" />
+
+                {/* Scanner content background */}
+                <div className="text-center px-6 pointer-events-none select-none z-0">
+                  <p className="text-[10px] text-slate-400 dark:text-slate-500 leading-relaxed max-w-[80%] mx-auto">
+                    {t('cameraDesc')}
+                  </p>
+                </div>
+              </div>
+
+              {/* Shutter Scan Trigger Button */}
               <Link href="/camera" className="block">
-                <button className="w-full bg-blue-600 hover:bg-blue-700 active:scale-95 text-white font-bold py-3.5 px-6 rounded-xl flex items-center justify-center gap-2 shadow-sm transition-all text-sm">
-                  <CameraIcon size={18} /> {t('startBtn')}
+                <button className="w-full bg-[#8C4F2B] hover:bg-[#733F20] active:scale-[0.98] text-white font-bold py-3 px-6 rounded-xl flex items-center justify-center gap-2 shadow-md shadow-[#8C4F2B]/15 transition-all text-xs tracking-wider uppercase font-black">
+                  <CameraIcon size={14} className="text-white" />
+                  <span>{t('startBtn')}</span>
                 </button>
               </Link>
             </div>

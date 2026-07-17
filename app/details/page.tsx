@@ -255,44 +255,51 @@ export default function DetailsPage() {
               Explain progress or notes (Optional)
             </label>
             <div className="aurora-border-glow">
-              <div className="aurora-input relative" style={{ padding: 0 }}>
+              <div className="aurora-input !p-0 overflow-hidden" style={{ position: 'relative' }}>
                 <textarea
                   value={explanation}
                   onChange={(e) => setExplanation(e.target.value)}
                   placeholder={isListening ? "Speak now... your words will appear here" : "Describe your progress, soil wetness, climate details, fabric type, or steps already tried..."}
-                  className="w-full min-h-[90px] resize-none bg-transparent outline-none border-none text-[13px] font-inherit p-3 pr-12"
-                  style={{ fontFamily: 'inherit' }}
+                  className="w-full min-h-[100px] resize-none bg-transparent outline-none border-none text-[13px] p-3 pb-10"
+                  style={{ fontFamily: 'inherit', color: 'inherit' }}
                 />
-                {/* Mic button inside the chat box */}
-                {speechSupported && (
-                  <button
-                    onClick={toggleListening}
-                    className={`absolute right-2.5 bottom-2.5 w-8 h-8 rounded-full flex items-center justify-center transition-all active:scale-90 ${
-                      isListening
-                        ? 'aurora-mic-active shadow-lg'
-                        : 'aurora-mic-idle hover:scale-110'
-                    }`}
-                    title={isListening ? 'Stop recording' : 'Voice input'}
-                  >
-                    {isListening ? (
-                      <MicrophoneOffIcon size={15} className="text-white" />
-                    ) : (
-                      <MicrophoneIcon size={15} className="text-white" />
-                    )}
-                  </button>
-                )}
 
-                {/* Listening waveform inside the box */}
-                {isListening && (
-                  <div className="absolute left-3 bottom-3 flex items-end gap-[3px]">
-                    <span className="w-[3px] h-2 rounded-full animate-pulse" style={{ backgroundColor: '#8C4F2B' }} />
-                    <span className="w-[3px] h-3.5 rounded-full animate-pulse" style={{ backgroundColor: '#3F7A5C', animationDelay: '150ms' }} />
-                    <span className="w-[3px] h-2.5 rounded-full animate-pulse" style={{ backgroundColor: '#8C4F2B', animationDelay: '300ms' }} />
-                    <span className="w-[3px] h-4 rounded-full animate-pulse" style={{ backgroundColor: '#3F7A5C', animationDelay: '100ms' }} />
-                    <span className="w-[3px] h-2 rounded-full animate-pulse" style={{ backgroundColor: '#8C4F2B', animationDelay: '250ms' }} />
-                    <span className="text-[9px] font-bold uppercase tracking-wider ml-1.5" style={{ color: '#8C4F2B' }}>Listening</span>
-                  </div>
-                )}
+                {/* Bottom bar inside the box: waveform left + mic right */}
+                <div style={{ position: 'absolute', bottom: '8px', left: '12px', right: '12px', display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
+                  {/* Waveform (only when listening) */}
+                  {isListening ? (
+                    <div className="flex items-end gap-[3px]">
+                      <span className="w-[3px] h-2 rounded-full animate-pulse" style={{ backgroundColor: '#8C4F2B' }} />
+                      <span className="w-[3px] h-3.5 rounded-full animate-pulse" style={{ backgroundColor: '#3F7A5C', animationDelay: '150ms' }} />
+                      <span className="w-[3px] h-2.5 rounded-full animate-pulse" style={{ backgroundColor: '#8C4F2B', animationDelay: '300ms' }} />
+                      <span className="w-[3px] h-4 rounded-full animate-pulse" style={{ backgroundColor: '#3F7A5C', animationDelay: '100ms' }} />
+                      <span className="w-[3px] h-2 rounded-full animate-pulse" style={{ backgroundColor: '#8C4F2B', animationDelay: '250ms' }} />
+                      <span className="text-[9px] font-bold uppercase tracking-wider ml-1.5" style={{ color: '#8C4F2B' }}>Listening</span>
+                    </div>
+                  ) : (
+                    <div />
+                  )}
+
+                  {/* Mic button */}
+                  {speechSupported && (
+                    <button
+                      onClick={toggleListening}
+                      type="button"
+                      className={`w-8 h-8 rounded-full flex items-center justify-center transition-all active:scale-90 shrink-0 ${
+                        isListening
+                          ? 'aurora-mic-active shadow-lg'
+                          : 'aurora-mic-idle hover:scale-110'
+                      }`}
+                      title={isListening ? 'Stop recording' : 'Voice input'}
+                    >
+                      {isListening ? (
+                        <MicrophoneOffIcon size={15} className="text-white" />
+                      ) : (
+                        <MicrophoneIcon size={15} className="text-white" />
+                      )}
+                    </button>
+                  )}
+                </div>
               </div>
             </div>
           </div>

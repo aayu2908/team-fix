@@ -220,4 +220,20 @@ body {
   }
 }
 
+/* Viewfinder Laser Scanning Animation */
+@keyframes laser-scan {
+  0%, 100% {
+    top: 6%;
+    opacity: 0.8;
+  }
+  50% {
+    top: 90%;
+    opacity: 0.8;
+  }
+}
+.animate-scan {
+  animation: laser-scan 2.8s ease-in-out infinite;
+}
+
+
 
