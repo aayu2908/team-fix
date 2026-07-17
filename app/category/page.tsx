@@ -60,28 +60,48 @@ export default function CategoryPage() {
         </div>
 
         <div className="space-y-4">
-          {categories.map((cat) => (
-            <button
-              key={cat.id}
-              onClick={() => handleSelect(cat.id)}
-              className="w-full p-5 bg-white dark:bg-slate-800 border border-slate-200/80 dark:border-slate-700/80 rounded-2xl hover:border-blue-600 dark:hover:border-blue-500 hover:bg-blue-50/20 dark:hover:bg-blue-950/10 transition-all text-left flex items-center gap-5 active:scale-98 group shadow-sm"
-            >
-              <span className="bg-slate-50 dark:bg-slate-950 p-3.5 rounded-xl group-hover:scale-110 transition-all shadow-inner shrink-0 flex items-center justify-center">
-                {cat.icon}
-              </span>
-              <div className="flex-1 min-w-0">
-                <h3 className="text-md font-bold text-slate-900 dark:text-white group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors">
-                  {cat.label}
-                </h3>
-                <p className="text-xs text-slate-500 dark:text-slate-400 truncate mt-0.5">
-                  {cat.desc}
-                </p>
-              </div>
-              <span className="text-slate-300 group-hover:translate-x-1 transition-transform">
-                ➔
-              </span>
-            </button>
-          ))}
+          {categories.map((cat) => {
+            const isSelected = diagnosis.currentCategory === cat.id;
+            return (
+              <button
+                key={cat.id}
+                onClick={() => handleSelect(cat.id)}
+                className={`w-full p-5 rounded-2xl transition-all text-left flex items-center gap-5 active:scale-98 group shadow-sm border ${
+                  isSelected
+                    ? 'border-[#8C4F2B] bg-[#FAF2EB] dark:bg-[#2B1F1A] shadow-md ring-1 ring-[#8C4F2B]'
+                    : 'bg-white dark:bg-slate-800 border-slate-200/80 dark:border-slate-700/80 hover:border-blue-600 dark:hover:border-blue-500 hover:bg-blue-50/20 dark:hover:bg-blue-950/10'
+                }`}
+              >
+                <span className={`p-3.5 rounded-xl group-hover:scale-110 transition-all shadow-inner shrink-0 flex items-center justify-center ${
+                  isSelected ? 'bg-white dark:bg-slate-900 border border-[#8C4F2B]/20' : 'bg-slate-50 dark:bg-slate-950'
+                }`}>
+                  {cat.icon}
+                </span>
+                <div className="flex-1 min-w-0">
+                  <div className="flex items-center gap-2">
+                    <h3 className={`text-md font-bold transition-colors ${
+                      isSelected ? 'text-[#8C4F2B] dark:text-[#E5CBB2]' : 'text-slate-900 dark:text-white group-hover:text-blue-600 dark:group-hover:text-blue-400'
+                    }`}>
+                      {cat.label}
+                    </h3>
+                    {isSelected && (
+                      <span className="text-[9px] font-black uppercase tracking-wider bg-[#8C4F2B]/15 text-[#8C4F2B] dark:bg-[#8C4F2B]/30 dark:text-[#E5CBB2] px-2 py-0.5 rounded-full shrink-0">
+                        Pre-selected
+                      </span>
+                    )}
+                  </div>
+                  <p className="text-xs text-slate-500 dark:text-slate-400 truncate mt-0.5">
+                    {cat.desc}
+                  </p>
+                </div>
+                <span className={`transition-transform group-hover:translate-x-1 ${
+                  isSelected ? 'text-[#8C4F2B]' : 'text-slate-300'
+                }`}>
+                  {isSelected ? '✓' : '➔'}
+                </span>
+              </button>
+            );
+          })}
         </div>
       </div>
     </div>

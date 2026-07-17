@@ -131,12 +131,7 @@ export default function CameraPage() {
 
   const proceedToCategory = () => {
     if (capturedPhoto) {
-      // If we chose a sample, category is already preset. But let them verify or route directly.
-      if (diagnosis.currentCategory) {
-        router.push('/details');
-      } else {
-        router.push('/category');
-      }
+      router.push('/category');
     }
   };
 
