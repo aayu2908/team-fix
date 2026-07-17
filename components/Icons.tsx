@@ -38,11 +38,12 @@ export const BakingIcon: React.FC<IconProps> = ({ size = 24, className, ...props
     className={className}
     {...props}
   >
-    {/* Cake/Bread stand outline */}
-    <path d="M12 2a4 4 0 0 0-4 4v2h8V6a4 4 0 0 0-4-4z" />
-    <path d="M6 8h12a3 3 0 0 1 3 3v2a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3v-2a3 3 0 0 1 3-3z" />
-    <path d="M4 16v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2" />
-    <path d="M12 16v4" />
+    {/* Cupcake wrapper */}
+    <path d="M6 12h12l-2 8H8l-2-8z" />
+    {/* Frosting dome */}
+    <path d="M18 12a4 4 0 0 0-4-4c-0.8 0-1.5 0.2-2.1 0.6A4.5 4.5 0 0 0 6 12h12z" />
+    {/* Cherry core */}
+    <circle cx="12" cy="5.5" r="1" fill="currentColor" />
   </svg>
 );
 
@@ -60,13 +61,18 @@ export const SewingIcon: React.FC<IconProps> = ({ size = 24, className, ...props
     className={className}
     {...props}
   >
-    {/* Needle and spool of thread */}
-    <circle cx="12" cy="6" r="3" />
-    <path d="M12 9v13" />
-    <path d="M19 6h-4" />
-    <path d="M5 6h4" />
-    <path d="M12 12c-4 0-7 1.5-7 4s3 4 7 4 7-1.5 7-4-3-4-7-4z" />
-    <path d="M12 3v3" />
+    {/* Spool plates */}
+    <path d="M6 3h12M6 21h12" />
+    {/* Spool core rect */}
+    <rect x="8" y="5" width="8" height="14" rx="1" />
+    {/* Thread lines */}
+    <line x1="8" y1="9" x2="16" y2="9" />
+    <line x1="8" y1="12" x2="16" y2="12" />
+    <line x1="8" y1="15" x2="16" y2="15" />
+    {/* Needle */}
+    <path d="M19 4v12" />
+    <circle cx="19" cy="6" r="0.7" fill="currentColor" />
+    <path d="M19 16c1.5 1 2 2 1.5 3s-1.5 1-2.5 0" />
   </svg>
 );
 
@@ -84,9 +90,14 @@ export const GardeningIcon: React.FC<IconProps> = ({ size = 24, className, ...pr
     className={className}
     {...props}
   >
-    {/* Sprouting leaf */}
-    <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2.52-1 4.95-4 7A7 7 0 0 1 11 20z" />
-    <path d="M19 2L12 9" />
+    {/* Soil / Ground line */}
+    <path d="M3 21c3-1 6-1 9 0s6 1 9 0" />
+    {/* Sprouting stem */}
+    <path d="M12 21V8c0-2 1.5-3.5 3.5-3.5" />
+    {/* Left leaf */}
+    <path d="M12 14c-2-1-3-2.5-3-2.5s1.5.5 2.5 1.5" />
+    {/* Right leaf */}
+    <path d="M12 11c2-1 3-2.5 3-2.5s-1.5.5-2.5 1.5" />
   </svg>
 );
 
