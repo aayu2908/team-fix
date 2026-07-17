@@ -256,9 +256,6 @@ export default function Home() {
           <div className="flex-1 px-5 py-6 space-y-6 overflow-y-auto">
             {/* Main CTA: Start New Diagnosis */}
             <div className="bg-white dark:bg-slate-800 rounded-2xl shadow-sm border border-slate-100 dark:border-slate-700 p-5 relative overflow-hidden transition-all hover:shadow-md hover:scale-[1.01] z-0">
-              <div className="absolute right-4 bottom-4 text-slate-200/60 dark:text-slate-750/30 select-none pointer-events-none -z-10">
-                <CameraIcon size={64} />
-              </div>
               <h2 className="text-lg font-bold text-slate-950 dark:text-white">{t('wrong')}</h2>
               <p className="text-slate-500 dark:text-slate-400 text-xs mt-1 mb-5 max-w-[80%]">
                 {t('cameraDesc')}
