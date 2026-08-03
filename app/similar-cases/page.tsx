@@ -20,7 +20,7 @@ const mockCases: CaseItem[] = [
   {
     id: 'c1',
     category: 'gardening',
-    name: 'Sarah Miller',
+    name: 'Ananya Sharma',
     date: '2 weeks ago',
     problem: 'Leggy tomato starts',
     experience: 'My tomato seedlings were about 4 inches tall but extremely thin and falling over. They were sitting on my kitchen windowsill.',
@@ -30,7 +30,7 @@ const mockCases: CaseItem[] = [
   {
     id: 'c2',
     category: 'gardening',
-    name: 'David Chen',
+    name: 'Rohan Verma',
     date: '1 month ago',
     problem: 'Weak pepper sprouts',
     experience: 'My pepper seedlings were growing super tall and pale, stretching toward the window.',
@@ -40,7 +40,7 @@ const mockCases: CaseItem[] = [
   {
     id: 'c3',
     category: 'baking',
-    name: 'Emma Baker',
+    name: 'Priya Patel',
     date: '3 days ago',
     problem: 'Vanilla cake collapsed',
     experience: 'I was so excited to check my cake that I opened the oven door at 20 minutes. The middle immediately deflated like a balloon.',
@@ -50,7 +50,7 @@ const mockCases: CaseItem[] = [
   {
     id: 'c4',
     category: 'sewing',
-    name: 'Julia Stitch',
+    name: 'Sneha Iyer',
     date: '3 weeks ago',
     problem: 'Massive thread nests under fabric',
     experience: 'My machine was sewing fine, then suddenly a giant knot of threads gathered underneath the needle plate, jamming everything.',
@@ -60,7 +60,7 @@ const mockCases: CaseItem[] = [
   {
     id: 'c5',
     category: 'baking',
-    name: 'Oliver Yeast',
+    name: 'Vikram Mehta',
     date: '1 week ago',
     problem: 'Sunken banana bread',
     experience: 'My loaf looked amazing in the oven, but collapsed in the center as soon as it cooled.',
@@ -115,10 +115,10 @@ export default function SimilarCasesPage() {
 
         {filteredCases.length === 0 ? (
           <div className="text-center py-16">
-            <div className="text-slate-300 dark:text-slate-600 flex justify-center mb-3">
+            <div className="text-slate-300 dark:text-slate-500 flex justify-center mb-3">
               <EmptyIcon size={48} />
             </div>
-            <p className="text-slate-500 text-xs font-semibold">No similar cases found for this category yet.</p>
+            <p className="text-slate-500 dark:text-slate-350 text-xs font-semibold">No similar cases found for this category yet.</p>
           </div>
         ) : (
           <div className="space-y-4 pb-6">
@@ -135,7 +135,7 @@ export default function SimilarCasesPage() {
                     </div>
                     <div>
                       <h3 className="text-xs font-black text-slate-900 dark:text-white">{c.name}</h3>
-                      <p className="text-[9px] text-slate-450 dark:text-slate-500 font-semibold">{c.date}</p>
+                      <p className="text-[9px] text-slate-450 dark:text-slate-350 font-semibold">{c.date}</p>
                     </div>
                   </div>
                   <span className="text-[9px] font-bold px-2 py-0.5 bg-emerald-50 dark:bg-emerald-950/30 text-emerald-700 dark:text-emerald-400 rounded-md">
@@ -145,26 +145,26 @@ export default function SimilarCasesPage() {
 
                 {/* Problem Description */}
                 <div>
-                  <h4 className="text-[10px] font-bold text-slate-400 dark:text-slate-500 uppercase tracking-wider">The Failure</h4>
-                  <p className="text-xs font-semibold text-slate-800 dark:text-slate-250 mt-0.5">
+                  <h4 className="text-[10px] font-bold text-slate-400 dark:text-slate-350 uppercase tracking-wider">The Failure</h4>
+                  <p className="text-xs font-semibold text-slate-800 dark:text-slate-100 mt-0.5">
                     &ldquo;{c.problem}&rdquo;
                   </p>
-                  <p className="text-xs text-slate-550 dark:text-slate-400 mt-1 leading-relaxed">
+                  <p className="text-xs text-slate-550 dark:text-slate-300 mt-1 leading-relaxed">
                     {c.experience}
                   </p>
                 </div>
 
                 {/* The Resolution */}
                 <div className="bg-emerald-50/50 dark:bg-emerald-950/20 border-l-3 border-emerald-500 p-3 rounded-r-xl">
-                  <h4 className="text-[10px] font-bold text-emerald-700 dark:text-emerald-500 uppercase tracking-wider">How I fixed it</h4>
-                  <p className="text-xs text-slate-700 dark:text-slate-350 mt-1 leading-relaxed font-semibold">
+                  <h4 className="text-[10px] font-bold text-emerald-700 dark:text-emerald-400 uppercase tracking-wider">How I fixed it</h4>
+                  <p className="text-xs text-slate-700 dark:text-slate-200 mt-1 leading-relaxed font-semibold">
                     {c.solution}
                   </p>
                 </div>
 
                 {/* Helpful CTA */}
-                <div className="flex justify-between items-center pt-1.5 border-t border-slate-100 dark:border-slate-750">
-                  <span className="text-[10px] text-slate-455 dark:text-slate-400 font-semibold">
+                <div className="flex justify-between items-center pt-1.5 border-t border-slate-100 dark:border-slate-700">
+                  <span className="text-[10px] text-slate-455 dark:text-slate-350 font-semibold">
                     👍 {c.helpfulCount} people found this helpful
                   </span>
                   
@@ -173,8 +173,8 @@ export default function SimilarCasesPage() {
                     disabled={clickedHelpful[c.id]}
                     className={`text-[10px] font-bold px-3 py-1.5 rounded-lg border transition-all ${
                       clickedHelpful[c.id]
-                        ? 'bg-slate-100 text-slate-400 border-slate-200 dark:bg-slate-850 dark:text-slate-550 dark:border-slate-800'
-                        : 'bg-white dark:bg-slate-850 border-slate-250 dark:border-slate-700 text-slate-755 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800 active:scale-95'
+                        ? 'bg-slate-100 text-slate-400 border-slate-200 dark:bg-slate-800 dark:text-slate-400 dark:border-slate-700'
+                        : 'bg-white dark:bg-slate-800 border-slate-250 dark:border-slate-700 text-slate-755 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-750 active:scale-95'
                     }`}
                   >
                     {clickedHelpful[c.id] ? 'Thank You!' : 'Helpful'}

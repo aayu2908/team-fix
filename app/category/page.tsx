@@ -43,7 +43,7 @@ export default function CategoryPage() {
         </button>
         <div className="text-center">
           <h1 className="text-sm font-bold text-slate-850 dark:text-slate-100">Project Type</h1>
-          <p className="text-[10px] text-slate-450 dark:text-slate-500 font-semibold uppercase tracking-wider">Step 2 of 3</p>
+          <p className="text-[10px] text-slate-450 dark:text-slate-350 font-semibold uppercase tracking-wider">Step 2 of 3</p>
         </div>
         <div className="w-6" />
       </div>
@@ -56,7 +56,7 @@ export default function CategoryPage() {
       <div className="flex-1 px-6 py-8 flex flex-col justify-center overflow-y-auto">
         <div className="text-center mb-6">
           <h2 className="text-xl font-black text-slate-900 dark:text-white">What are you fixing?</h2>
-          <p className="text-xs text-slate-450 dark:text-slate-400 mt-1.5">Select a category to load custom diagnosis questions.</p>
+          <p className="text-xs text-slate-455 dark:text-slate-300 mt-1.5">Select a category to load custom diagnosis questions.</p>
         </div>
 
         <div className="space-y-4">
@@ -90,12 +90,12 @@ export default function CategoryPage() {
                       </span>
                     )}
                   </div>
-                  <p className="text-xs text-slate-500 dark:text-slate-400 truncate mt-0.5">
+                  <p className="text-xs text-slate-500 dark:text-slate-300 truncate mt-0.5">
                     {cat.desc}
                   </p>
                 </div>
                 <span className={`transition-transform group-hover:translate-x-1 ${
-                  isSelected ? 'text-[#8C4F2B]' : 'text-slate-300'
+                  isSelected ? 'text-[#8C4F2B] dark:text-[#E5CBB2]' : 'text-slate-300 dark:text-slate-400'
                 }`}>
                   {isSelected ? '✓' : '➔'}
                 </span>

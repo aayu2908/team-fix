@@ -3,8 +3,15 @@ import "./globals.css";
 import { DiagnosisProvider } from "@/context/DiagnosisContext";
 
 export const metadata: Metadata = {
-  title: "Fix It",
-  description: "Diagnose and fix your hobby project failures",
+  title: "Fix It AI - Intelligent Hobby & Craft Failure Assistant",
+  description: "Snap a photo of your baking, sewing, or gardening failure. Powered by Gemini 2.5 Flash Multimodal AI to deliver instant, step-by-step diagnostic recovery guides.",
+  keywords: ["AI failure diagnosis", "baking fix", "sewing troubleshooting", "gardening recovery", "Gemini AI", "Fix It AI"],
+  authors: [{ name: "Fix It AI Team" }],
+  openGraph: {
+    title: "Fix It AI - Intelligent Hobby Failure Assistant",
+    description: "Instant AI visual diagnosis for baking, sewing, and gardening project flops.",
+    type: "website",
+  },
 };
 
 export const viewport = {

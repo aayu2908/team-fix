@@ -127,13 +127,13 @@ export default function DetailPage({ params }: { params: Promise<{ id: string }>
           {/* Context Answers they provided */}
           {entry.contextAnswers && Object.keys(entry.contextAnswers).length > 0 && (
             <div className="bg-white dark:bg-slate-800 rounded-2xl border border-slate-200 dark:border-slate-700 p-4 shadow-sm space-y-2.5 animate-fade-in">
-              <h4 className="text-[10px] font-bold text-slate-400 dark:text-slate-500 uppercase tracking-wider">Context details</h4>
+              <h4 className="text-[10px] font-bold text-slate-400 dark:text-slate-350 uppercase tracking-wider">Context details</h4>
               <div className="grid grid-cols-2 gap-3">
                 {Object.entries(entry.contextAnswers)
                   .filter(([q]) => q !== 'observations')
                   .map(([q, a]) => (
                     <div key={q} className="bg-slate-50 dark:bg-slate-900 p-2.5 rounded-xl border border-slate-100 dark:border-slate-800/80 truncate">
-                      <p className="text-[9px] text-slate-400 dark:text-slate-500 font-semibold truncate uppercase" title={q}>
+                      <p className="text-[9px] text-slate-400 dark:text-slate-350 font-semibold truncate uppercase" title={q}>
                         {q.split('?')[0]}
                       </p>
                       <p className="text-xs text-slate-800 dark:text-slate-200 font-black truncate mt-0.5" title={a}>
@@ -145,8 +145,8 @@ export default function DetailPage({ params }: { params: Promise<{ id: string }>
               </div>
               {entry.contextAnswers['observations'] && (
                 <div className="bg-slate-50 dark:bg-slate-900 p-3 rounded-xl border border-slate-100 dark:border-slate-800/80 mt-2">
-                  <p className="text-[9px] text-slate-400 dark:text-slate-500 font-semibold uppercase tracking-wider">User Observations</p>
-                  <p className="text-xs text-slate-800 dark:text-slate-250 mt-1 leading-relaxed whitespace-pre-wrap font-semibold">
+                  <p className="text-[9px] text-slate-400 dark:text-slate-350 font-semibold uppercase tracking-wider">User Observations</p>
+                  <p className="text-xs text-slate-800 dark:text-slate-200 mt-1 leading-relaxed whitespace-pre-wrap font-semibold">
                     {entry.contextAnswers['observations']}
                   </p>
                 </div>
@@ -155,12 +155,12 @@ export default function DetailPage({ params }: { params: Promise<{ id: string }>
           )}
 
           {/* The Main Diagnosis Card */}
-          <div className="bg-white dark:bg-slate-805 rounded-2xl border border-slate-200 dark:border-slate-700 p-5 shadow-sm space-y-4">
+          <div className="bg-white dark:bg-slate-800 rounded-2xl border border-slate-200 dark:border-slate-700 p-5 shadow-sm space-y-4">
             <div>
               <h2 className="text-xl font-black text-slate-950 dark:text-white">
                 {entry.diagnosis.issue}
               </h2>
-              <p className="text-xs text-slate-655 dark:text-slate-350 mt-1.5 leading-relaxed">
+              <p className="text-xs text-slate-655 dark:text-slate-200 mt-1.5 leading-relaxed">
                 {entry.diagnosis.cause}
               </p>
             </div>
@@ -175,11 +175,11 @@ export default function DetailPage({ params }: { params: Promise<{ id: string }>
 
           {/* Prevention Card */}
           {entry.diagnosis.prevention && (
-            <div className="bg-gradient-to-r from-amber-500/5 to-orange-500/5 border border-amber-550/10 rounded-2xl p-5 shadow-sm">
-              <h4 className="text-[10px] font-bold text-amber-600 dark:text-amber-500 uppercase tracking-wider flex items-center gap-1">
+            <div className="bg-gradient-to-r from-amber-500/5 to-orange-500/5 border border-amber-550/10 dark:border-amber-500/20 rounded-2xl p-5 shadow-sm">
+              <h4 className="text-[10px] font-bold text-amber-600 dark:text-amber-400 uppercase tracking-wider flex items-center gap-1">
                 <IdeaIcon size={12} /> Pro Prevention Tip
               </h4>
-              <p className="text-xs text-slate-750 dark:text-slate-300 mt-1.5 font-semibold leading-relaxed">
+              <p className="text-xs text-slate-750 dark:text-slate-200 mt-1.5 font-semibold leading-relaxed">
                 {entry.diagnosis.prevention}
               </p>
             </div>
@@ -207,7 +207,7 @@ export default function DetailPage({ params }: { params: Promise<{ id: string }>
                           <span className="flex-shrink-0 w-5 h-5 bg-blue-100 dark:bg-blue-900/50 text-blue-700 dark:text-blue-400 rounded-full flex items-center justify-center text-[10px] font-bold">
                             {idx + 1}
                           </span>
-                          <span className="text-xs text-slate-700 dark:text-slate-355 leading-relaxed pt-0.5">{step}</span>
+                          <span className="text-xs text-slate-700 dark:text-slate-200 leading-relaxed pt-0.5">{step}</span>
                         </li>
                       ))}
                     </ol>
@@ -223,7 +223,7 @@ export default function DetailPage({ params }: { params: Promise<{ id: string }>
                 className="w-full flex items-center justify-between p-4 font-bold text-sm text-slate-855 dark:text-slate-100 bg-slate-50/50 dark:bg-slate-800/50 hover:bg-slate-100/50"
               >
                 <span className="flex items-center">
-                  <FeedbackIcon size={16} className="text-slate-500 mr-2" /> Other Possible Causes
+                  <FeedbackIcon size={16} className="text-slate-500 dark:text-slate-400 mr-2" /> Other Possible Causes
                 </span>
                 <span className="text-slate-400">{expandedSection === 'alternate' ? '▼' : '▶'}</span>
               </button>
@@ -231,8 +231,8 @@ export default function DetailPage({ params }: { params: Promise<{ id: string }>
                 <div className="p-4 bg-white dark:bg-slate-800/25">
                   <ul className="space-y-2">
                     {mockAlternates.map((alt, idx) => (
-                      <li key={idx} className="flex gap-2.5 text-xs text-slate-650 dark:text-slate-400 leading-relaxed">
-                        <span className="text-blue-500 text-xs mt-0.5">•</span>
+                      <li key={idx} className="flex gap-2.5 text-xs text-slate-650 dark:text-slate-300 leading-relaxed">
+                        <span className="text-blue-500 dark:text-blue-400 text-xs mt-0.5">•</span>
                         <span>{alt}</span>
                       </li>
                     ))}
@@ -244,7 +244,7 @@ export default function DetailPage({ params }: { params: Promise<{ id: string }>
 
           {/* Video Tutorial Card */}
           <div className="bg-white dark:bg-slate-800 rounded-2xl border border-slate-200 dark:border-slate-700 p-4 shadow-sm">
-            <h4 className="text-[10px] font-bold text-slate-455 dark:text-slate-500 uppercase tracking-wider mb-2.5">Recommended Tutorial</h4>
+            <h4 className="text-[10px] font-bold text-slate-455 dark:text-slate-350 uppercase tracking-wider mb-2.5">Recommended Tutorial</h4>
             <a 
               href={videoUrl} 
               target="_blank" 
@@ -255,21 +255,22 @@ export default function DetailPage({ params }: { params: Promise<{ id: string }>
                 <div className="w-0 h-0 border-y-6 border-y-transparent border-l-10 border-l-white ml-1" />
               </div>
               <div className="flex-1 min-w-0">
-                <h5 className="text-xs font-bold text-slate-855 dark:text-slate-250 truncate leading-snug">
+                <h5 className="text-xs font-bold text-slate-855 dark:text-slate-100 truncate leading-snug">
                   {videoTitle}
                 </h5>
-                <p className="text-[10px] text-slate-500 truncate mt-0.5 font-semibold">YouTube • Click to watch tutorial</p>
+                <p className="text-[10px] text-slate-500 dark:text-slate-400 truncate mt-0.5 font-semibold">YouTube • Click to watch tutorial</p>
               </div>
             </a>
           </div>
 
           {/* Feedback section link */}
-          <div className="text-center pt-2">
+          <div className="pt-1">
             <button 
               onClick={() => router.push('/feedback')}
-              className="text-xs font-bold text-slate-500 dark:text-slate-400 hover:underline flex items-center justify-center gap-1 mx-auto"
+              className="w-full flex items-center justify-center gap-2 p-3 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-750 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 transition-all active:scale-95 text-xs font-bold text-center"
             >
-              <FeedbackIcon size={12} /> Didn&apos;t help? Submit feedback for review
+              <FeedbackIcon size={14} className="text-amber-500 shrink-0" />
+              <span>Didn&apos;t help? Submit feedback for review</span>
             </button>
           </div>
         </div>

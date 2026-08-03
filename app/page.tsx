@@ -3,6 +3,7 @@
 import { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { useDiagnosis } from '@/context/DiagnosisContext';
+import Navbar from '@/components/Navbar';
 import { 
   HomeIcon, 
   CameraIcon, 
@@ -15,7 +16,8 @@ import {
   ChevronRightIcon,
   SparklesIcon,
   CheckIcon,
-  GlobeIcon
+  GlobeIcon,
+  PeopleIcon
 } from '@/components/Icons';
 
 const ONBOARDING_SLIDES = [
@@ -40,10 +42,13 @@ const ONBOARDING_SLIDES = [
 ];
 
 export default function Home() {
-  const { history, savedAdvice, language, setLanguage, t } = useDiagnosis();
+  const { history, savedAdvice, deleteAdviceTip, language, setLanguage, t } = useDiagnosis();
   
-  // Splash Screen State
-  const [showSplash, setShowSplash] = useState(true);
+  // Bookmarks Expander State
+  const [isBookmarksOpen, setIsBookmarksOpen] = useState(false);
+
+  // Splash Screen State (Only plays once per browser session)
+  const [showSplash, setShowSplash] = useState(false);
   const [isSplashFading, setIsSplashFading] = useState(false);
 
   // Onboarding State
@@ -54,23 +59,29 @@ export default function Home() {
   const [isLanguageModalOpen, setIsLanguageModalOpen] = useState(false);
 
   useEffect(() => {
-    // 1. Splash timings
-    const fadeTimer = setTimeout(() => {
-      setIsSplashFading(true);
-    }, 1800);
+    // 1. Splash timings - Only show once per session
+    const hasSeenSplash = sessionStorage.getItem('fixit_splash_shown');
+    if (!hasSeenSplash) {
+      setShowSplash(true);
+      sessionStorage.setItem('fixit_splash_shown', 'true');
 
-    const removeTimer = setTimeout(() => {
-      setShowSplash(false);
-    }, 2400);
+      const fadeTimer = setTimeout(() => {
+        setIsSplashFading(true);
+      }, 1200);
+
+      const removeTimer = setTimeout(() => {
+        setShowSplash(false);
+      }, 1600);
+
+      return () => {
+        clearTimeout(fadeTimer);
+        clearTimeout(removeTimer);
+      };
+    }
 
     // 2. Onboarding check
     const onboarded = localStorage.getItem('fixit_onboarded');
     setShowOnboarding(!onboarded);
-
-    return () => {
-      clearTimeout(fadeTimer);
-      clearTimeout(removeTimer);
-    };
   }, []);
 
   const handleNext = () => {
@@ -106,7 +117,7 @@ export default function Home() {
       case 'baking': return 'bg-amber-100 text-amber-800 dark:bg-amber-950 dark:text-amber-300';
       case 'sewing': return 'bg-indigo-100 text-indigo-800 dark:bg-indigo-950 dark:text-indigo-300';
       case 'gardening': return 'bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300';
-      default: return 'bg-slate-100 text-slate-800 dark:bg-slate-855 dark:text-slate-355';
+      default: return 'bg-slate-100 text-slate-800 dark:bg-slate-800 dark:text-slate-200';
     }
   };
 
@@ -128,7 +139,7 @@ export default function Home() {
               <SparklesIcon size={38} className="text-white" />
             </div>
             <div className="text-center opacity-0 animate-slide-up-fade">
-              <h1 className="text-3xl font-extrabold tracking-tight bg-gradient-to-r from-blue-200 via-blue-100 to-emerald-500 bg-clip-text text-transparent">
+              <h1 className="text-3xl font-extrabold tracking-tight bg-gradient-to-r from-white via-[#FAF2EB] to-[#E5CBB2] bg-clip-text text-transparent">
                 Fix It AI
               </h1>
               <p className="text-[10px] text-blue-100/50 tracking-widest uppercase font-black mt-1.5">
@@ -176,7 +187,7 @@ export default function Home() {
               <h2 className="text-xl font-black text-slate-950 dark:text-white">
                 {ONBOARDING_SLIDES[currentSlide].title}
               </h2>
-              <p className="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">
+              <p className="text-xs text-slate-500 dark:text-slate-300 leading-relaxed">
                 {ONBOARDING_SLIDES[currentSlide].desc}
               </p>
             </div>
@@ -193,7 +204,7 @@ export default function Home() {
                   className={`h-2 rounded-full transition-all duration-300 cursor-pointer ${
                     currentSlide === idx 
                       ? 'w-6 bg-blue-600' 
-                      : 'w-2 bg-slate-200 dark:bg-slate-800'
+                      : 'w-2 bg-slate-200 dark:bg-slate-700'
                   }`}
                 />
               ))}
@@ -210,87 +221,165 @@ export default function Home() {
         </div>
       ) : (
         /* Home/Gallery View Dashboard */
-        <div className="w-full h-full flex flex-col bg-slate-50 dark:bg-slate-900 overflow-hidden">
-          {/* Header */}
-          <div className="bg-gradient-to-br from-blue-600 via-blue-700 to-indigo-800 text-white px-6 py-8 relative overflow-hidden shrink-0">
-            <div className="absolute right-0 bottom-0 translate-y-6 translate-x-6 w-32 h-32 bg-white/10 rounded-full blur-xl" />
-            <div className="absolute left-1/4 top-0 -translate-y-8 w-24 h-24 bg-blue-500/20 rounded-full blur-lg" />
-            
-            {/* User Profile Bar */}
-            <div className="flex items-center justify-between mb-5 relative z-10">
-              <div className="flex items-center gap-3">
-                {/* Avatar with Aurora Ring */}
-                <div className="w-9 h-9 rounded-full bg-gradient-to-tr from-amber-400 via-pink-500 to-purple-600 p-[1.5px] shadow-md transition-transform active:scale-95 cursor-pointer">
-                  <img 
-                    src="data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' fill='none'%3E%3Ccircle cx='50' cy='50' r='50' fill='%238C4F2B'/%3E%3Ccircle cx='50' cy='40' r='18' fill='%23FAF2EB'/%3E%3Cpath d='M18 78c0-15 12-25 32-25s32 10 32 25' fill='%23FAF2EB'/%3E%3C/svg%3E" 
-                    alt="Profile Avatar" 
-                    className="w-full h-full object-cover rounded-full border border-white/10" 
-                  />
+        <div className="w-full h-full flex flex-col bg-[#FCF8F3] dark:bg-slate-900 text-slate-900 dark:text-white overflow-hidden">
+          
+          {/* Single Scrollable Container — Header + Content scroll together */}
+          <div className="flex-1 overflow-y-auto">
+
+            {/* Top Dark Espresso Curved Header */}
+            <div className="bg-[#2B1B15] dark:bg-[#1A100B] text-[#FAF2EB] px-6 pt-7 pb-16 rounded-b-[40px] relative overflow-hidden shadow-xl">
+              {/* Subtle Geometric Ring Accents */}
+              <div className="w-44 h-44 border-[10px] border-white/[0.04] rounded-full absolute -right-10 bottom-0 pointer-events-none" />
+              <div className="w-28 h-28 border-[6px] border-white/[0.04] rounded-full absolute right-14 -top-6 pointer-events-none" />
+
+              {/* User Profile Bar */}
+              <div className="flex items-center justify-between mb-7 relative z-10">
+                <div className="flex items-center gap-3">
+                  {/* Avatar with Terracotta Outline */}
+                  <div className="w-10 h-10 rounded-full bg-[#FAF2EB] p-0.5 shadow-md flex items-center justify-center border-2 border-[#C26D46] shrink-0">
+                    <img 
+                      src="data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' fill='none'%3E%3Ccircle cx='50' cy='50' r='50' fill='%23FAF2EB'/%3E%3Ccircle cx='50' cy='38' r='16' fill='%232B1B15'/%3E%3Cpath d='M20 78c0-14 12-23 30-23s30 9 30 23' fill='%232B1B15'/%3E%3C/svg%3E" 
+                      alt="Profile Avatar" 
+                      className="w-full h-full object-cover rounded-full" 
+                    />
+                  </div>
+                  <div>
+                    <p className="text-[9px] text-[#C26D46] font-extrabold uppercase tracking-widest">WELCOME BACK</p>
+                    <h3 className="text-sm font-bold text-[#FAF2EB] leading-snug">Aayush Sharma</h3>
+                  </div>
                 </div>
-                <div>
-                  <p className="text-[9px] text-blue-200/90 font-bold uppercase tracking-wider">Welcome back</p>
-                  <h3 className="text-xs font-black text-white/90">Aayush Sharma</h3>
-                </div>
-              </div>
-              
-              <div className="flex items-center gap-2">
-                {/* 🌐 Language Switcher Button */}
+                
+                {/* 🌐 Language Selector Pill */}
                 <button
                   onClick={() => setIsLanguageModalOpen(true)}
-                  className="language-switcher-btn bg-white/15 hover:bg-white/25 text-white p-2 rounded-xl border border-white/15 transition-all flex items-center justify-center shrink-0 shadow-sm"
+                  className="language-switcher-btn bg-white/10 hover:bg-white/20 text-[#FAF2EB] px-3.5 py-1.5 rounded-full border border-white/20 transition-all flex items-center gap-1.5 shrink-0 shadow-sm text-xs font-semibold"
                   title={t('selectLanguage')}
                 >
                   <GlobeIcon size={13} />
-                  <span className="text-[9px] font-black ml-1 uppercase">{language}</span>
+                  <span className="font-bold uppercase tracking-wide">{language} ▾</span>
                 </button>
+              </div>
+
+              {/* Fix It Title + magic fixes script + Subtitle */}
+              <div className="relative z-10 space-y-1.5">
+                <h1 className="text-4xl tracking-tight leading-none flex items-baseline flex-wrap gap-x-3">
+                  <span className="font-serif-heading font-normal text-[#FAF2EB]">Fix It</span>
+                  <span className="font-script text-3xl text-[#C26D46] italic font-normal">magic fixes</span>
+                </h1>
+                <p className="text-[#FAF2EB]/65 text-xs leading-relaxed max-w-[85%] pt-1">
+                  Turn your project flops into clean, master-level fixes instantly.
+                </p>
               </div>
             </div>
 
-            {/* Title & Subtitle */}
-            <div className="relative z-10">
-              <h1 className="text-2xl font-black tracking-tight">{t('title')}</h1>
-              <p className="text-blue-100 text-xs mt-1 leading-relaxed max-w-[85%]">{t('subtitle')}</p>
-            </div>
-          </div>
+            {/* Cards — start with -mt-10 overlap over the curved header */}
+            <div className="px-5 pb-6 space-y-5 -mt-10">
 
-          <div className="flex-1 px-5 py-6 space-y-6 overflow-y-auto">
-            {/* Main CTA: Start New Diagnosis */}
-            <div className="bg-white dark:bg-slate-800 rounded-2xl shadow-sm border border-slate-100 dark:border-slate-700 p-5 relative overflow-hidden transition-all hover:shadow-md hover:scale-[1.01] z-0">
-              <h2 className="text-lg font-bold text-slate-950 dark:text-white">{t('wrong')}</h2>
-              <p className="text-slate-500 dark:text-slate-400 text-xs mt-1 mb-5 max-w-[80%]">
-                {t('cameraDesc')}
-              </p>
-              <Link href="/camera" className="block">
-                <button className="w-full bg-[#8C4F2B] hover:bg-[#733F20] active:scale-95 text-white font-bold py-3.5 px-6 rounded-xl flex items-center justify-center gap-2 shadow-sm transition-all text-sm">
-                  <CameraIcon size={18} /> {t('startBtn')}
+              {/* Overlapping CTA Card */}
+              <div className="relative z-20 bg-[#FAF3EC] dark:bg-slate-800 rounded-[28px] p-6 shadow-xl border border-[#E8D7C8] dark:border-slate-700 text-center space-y-3">
+                <span className="inline-block px-4 py-1 bg-[#EADBCF] dark:bg-slate-700 text-[#8C4F2B] dark:text-[#E5CBB2] font-black text-[10px] uppercase tracking-widest rounded-full">
+                  AI FAIL DIAGNOSIS
+                </span>
+                <h2 className="font-serif-heading text-xl font-bold text-[#341F16] dark:text-white whitespace-nowrap">
+                  Did something go wrong?
+                </h2>
+                <p className="text-xs text-[#7A6250] dark:text-slate-300 leading-relaxed max-w-[88%] mx-auto font-medium">
+                  Take a photo of your baking, sewing, or gardening fail to diagnose the issue instantly.
+                </p>
+                <Link href="/camera" className="block pt-1">
+                  <button className="w-full bg-[#C26D46] hover:bg-[#A85834] active:scale-95 text-white font-bold py-4 px-6 rounded-full flex items-center justify-center gap-3 shadow-lg transition-all text-sm">
+                    <div className="w-7 h-7 rounded-full bg-white/25 flex items-center justify-center shrink-0">
+                      <CameraIcon size={16} />
+                    </div>
+                    <span>Start New Diagnosis</span>
+                  </button>
+                </Link>
+              </div>
+
+            {/* Dashboard Widgets: Saved Advice & Bookmarked Tips */}
+            {savedAdvice.length > 0 && (
+              <div className="bg-gradient-to-r from-amber-500/10 to-orange-500/10 border border-amber-500/20 dark:border-amber-500/20 rounded-2xl p-4 space-y-3">
+                <button
+                  type="button"
+                  onClick={() => setIsBookmarksOpen(!isBookmarksOpen)}
+                  className="w-full flex items-center justify-between text-left"
+                >
+                  <div className="flex items-center gap-3">
+                    <div className="text-amber-600 dark:text-amber-400">
+                      <IdeaIcon size={28} />
+                    </div>
+                    <div>
+                      <h3 className="text-sm font-bold text-slate-800 dark:text-slate-100">{t('bookmarkWidget')}</h3>
+                      <p className="text-slate-500 dark:text-slate-300 text-xs">{t('bookmarkSub')}</p>
+                    </div>
+                  </div>
+                  <div className="flex items-center gap-2">
+                    <span className="bg-amber-500 text-white font-black text-xs px-2.5 py-0.5 rounded-full shadow-sm">
+                      {savedAdvice.length}
+                    </span>
+                    <span className="text-slate-400 text-xs">{isBookmarksOpen ? '▲' : '▼'}</span>
+                  </div>
+                </button>
+
+                {isBookmarksOpen && (
+                  <div className="pt-2 border-t border-amber-500/10 space-y-2">
+                    {savedAdvice.map((item) => (
+                      <div key={item.id} className="bg-white dark:bg-slate-800/80 rounded-xl border border-amber-500/20 p-3 flex justify-between items-start gap-2 shadow-sm">
+                        <div className="space-y-1 min-w-0 flex-1">
+                          <div className="flex items-center gap-1.5">
+                            <span className={`text-[9px] font-bold px-2 py-0.5 rounded-full uppercase ${getCategoryColor(item.category)}`}>
+                              {getCategoryIcon(item.category)} {item.category}
+                            </span>
+                            <h4 className="text-xs font-extrabold text-slate-900 dark:text-white truncate">{item.title}</h4>
+                          </div>
+                          <p className="text-xs text-slate-700 dark:text-slate-200 leading-relaxed font-medium">
+                            {item.tip}
+                          </p>
+                        </div>
+                        <button
+                          type="button"
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            deleteAdviceTip(item.id);
+                          }}
+                          className="text-slate-400 hover:text-red-500 text-xs font-bold p-1 shrink-0"
+                          title="Remove bookmark"
+                        >
+                          ✕
+                        </button>
+                      </div>
+                    ))}
+                  </div>
+                )}
+              </div>
+            )}
+
+            {/* Community Showcase Banner */}
+            <div className="bg-gradient-to-r from-[#8C4F2B]/10 via-[#B45309]/10 to-amber-500/10 border border-[#8C4F2B]/20 rounded-2xl p-4 shadow-sm space-y-3">
+              <div className="flex items-start justify-between gap-3">
+                <div className="flex items-center gap-3">
+                  <div className="w-10 h-10 rounded-full bg-[#8C4F2B] text-white flex items-center justify-center shrink-0 shadow-md">
+                    <PeopleIcon size={20} />
+                  </div>
+                  <div>
+                    <h3 className="text-sm font-extrabold text-slate-900 dark:text-white">Fix It Community</h3>
+                    <p className="text-xs text-slate-500 dark:text-slate-350">Explore community fixes, Before & Afters, and tips</p>
+                  </div>
+                </div>
+              </div>
+              <Link href="/community" className="block">
+                <button className="w-full bg-[#8C4F2B] hover:bg-[#733F20] active:scale-95 text-white font-bold py-2.5 px-4 rounded-xl flex items-center justify-center gap-2 shadow-sm transition-all text-xs">
+                  <PeopleIcon size={16} /> Explore Community Fixes →
                 </button>
               </Link>
             </div>
 
-            {/* Dashboard Widgets: Saved Advice Counter */}
-            {savedAdvice.length > 0 && (
-              <div className="bg-gradient-to-r from-amber-500/10 to-orange-500/10 border border-amber-500/20 dark:border-amber-500/10 rounded-2xl p-4 flex items-center justify-between">
-                <div className="flex items-center gap-3">
-                  <div className="text-amber-600 dark:text-amber-500">
-                    <IdeaIcon size={28} />
-                  </div>
-                  <div>
-                    <h3 className="text-sm font-bold text-slate-880 dark:text-slate-200">{t('bookmarkWidget')}</h3>
-                    <p className="text-slate-500 dark:text-slate-400 text-xs">{t('bookmarkSub')}</p>
-                  </div>
-                </div>
-                <span className="bg-amber-500 text-white font-black text-sm px-3 py-1 rounded-full">
-                  {savedAdvice.length}
-                </span>
-              </div>
-            )}
-
             {/* Recent History Section */}
             <div>
               <div className="flex justify-between items-center mb-3">
-                <h2 className="text-sm font-bold tracking-wider text-slate-400 dark:text-slate-500 uppercase">{t('recentTitle')}</h2>
+                <h2 className="text-sm font-bold tracking-wider text-slate-400 dark:text-slate-350 uppercase">{t('recentTitle')}</h2>
                 {history.length > 0 && (
-                  <Link href="/history" className="text-xs font-semibold text-blue-600 hover:underline flex items-center gap-0.5">
+                  <Link href="/history" className="text-xs font-semibold text-blue-600 dark:text-blue-400 hover:underline flex items-center gap-0.5">
                     {t('viewAll')} ({history.length}) <ChevronRightIcon size={12} />
                   </Link>
                 )}
@@ -298,11 +387,11 @@ export default function Home() {
 
               {history.length === 0 ? (
                 <div className="bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-2xl py-12 px-4 text-center">
-                  <div className="text-slate-300 dark:text-slate-600 flex justify-center mb-3">
+                  <div className="text-slate-300 dark:text-slate-500 flex justify-center mb-3">
                     <EmptyIcon size={48} />
                   </div>
-                  <p className="text-slate-650 dark:text-slate-300 font-semibold text-sm mb-1">{t('noFailures')}</p>
-                  <p className="text-slate-400 dark:text-slate-500 text-xs max-w-[200px] mx-auto mb-4">
+                  <p className="text-slate-650 dark:text-slate-200 font-semibold text-sm mb-1">{t('noFailures')}</p>
+                  <p className="text-slate-400 dark:text-slate-350 text-xs max-w-[200px] mx-auto mb-4">
                     {t('noFailuresSub')}
                   </p>
                 </div>
@@ -310,30 +399,30 @@ export default function Home() {
                 <div className="space-y-3">
                   {recentHistory.map((entry) => (
                     <Link key={entry.id} href={`/detail/${entry.id}`} className="block">
-                      <div className="bg-white dark:bg-slate-800 rounded-xl border border-slate-100 dark:border-slate-700 p-3 flex gap-3 items-center hover:bg-slate-50 dark:hover:bg-slate-755 transition-colors shadow-sm animate-fade-in">
+                      <div className="bg-white dark:bg-slate-800 rounded-xl border border-slate-100 dark:border-slate-700 p-3 flex gap-3 items-center hover:bg-slate-50 dark:hover:bg-slate-750 transition-colors shadow-sm animate-fade-in">
                         <img
                           src={entry.photo}
                           alt={entry.diagnosis.issue}
-                          className="w-14 h-14 object-cover rounded-lg flex-shrink-0 bg-slate-100"
+                          className="w-14 h-14 object-cover rounded-lg flex-shrink-0 bg-slate-100 dark:bg-slate-900"
                         />
                         <div className="flex-1 min-w-0">
                           <div className="flex items-center gap-1.5 mb-0.5">
                             <span className={`text-[10px] font-bold px-2 py-0.5 rounded-full flex items-center ${getCategoryColor(entry.category)}`}>
                               {getCategoryIcon(entry.category)} {entry.category.toUpperCase()}
                             </span>
-                            <span className="text-[10px] text-slate-400">
+                            <span className="text-[10px] text-slate-400 dark:text-slate-350">
                               {new Date(entry.timestamp).toLocaleDateString(undefined, { month: 'short', day: 'numeric' })}
                             </span>
                           </div>
                           <h3 className="font-bold text-sm text-slate-900 dark:text-white truncate">
                             {entry.diagnosis.issue}
                           </h3>
-                          <p className="text-xs text-slate-500 dark:text-slate-400 truncate">
+                          <p className="text-xs text-slate-500 dark:text-slate-350 truncate">
                             {entry.diagnosis.fix}
                           </p>
                         </div>
                         <div className="text-right shrink-0">
-                          <span className="text-xs font-bold text-emerald-600 bg-emerald-50 dark:bg-emerald-950/30 px-2 py-1 rounded-md">
+                          <span className="text-xs font-bold text-emerald-600 dark:text-emerald-400 bg-emerald-50 dark:bg-emerald-950/40 px-2 py-1 rounded-md border dark:border-emerald-800/40">
                             {entry.diagnosis.confidence}%
                           </span>
                         </div>
@@ -343,23 +432,11 @@ export default function Home() {
                 </div>
               )}
             </div>
-          </div>
+            </div>{/* end px-5 pb-6 cards wrapper */}
+          </div>{/* end single scrollable container */}
 
-          {/* Persistent Bottom Bar */}
-          <div className="shrink-0 border-t border-slate-100 dark:border-slate-850 bg-white dark:bg-slate-900 py-3 px-6 flex justify-around items-center">
-            <Link href="/" className="flex flex-col items-center gap-0.5 text-blue-600">
-              <HomeIcon size={20} />
-              <span className="text-[9px] font-bold">{t('home')}</span>
-            </Link>
-            <Link href="/camera" className="flex flex-col items-center gap-0.5 text-slate-400 hover:text-blue-500 transition-colors">
-              <CameraIcon size={20} />
-              <span className="text-[9px] font-semibold">{t('diagnose')}</span>
-            </Link>
-            <Link href="/history" className="flex flex-col items-center gap-0.5 text-slate-400 hover:text-blue-500 transition-colors">
-              <HistoryIcon size={20} />
-              <span className="text-[9px] font-semibold">{t('history')}</span>
-            </Link>
-          </div>
+          {/* Persistent Floating Glass Dock Navigation */}
+          <Navbar currentPath="/" />
         </div>
       )}
 
@@ -372,11 +449,11 @@ export default function Home() {
           <div className="bg-white dark:bg-slate-900 border-t border-slate-200 dark:border-slate-800 w-full max-w-sm rounded-t-3xl p-5 shadow-2xl space-y-4 animate-slide-in">
             <div className="flex justify-between items-center pb-2 border-b border-slate-100 dark:border-slate-800">
               <h3 className="text-sm font-black text-slate-950 dark:text-white flex items-center gap-1.5">
-                <GlobeIcon size={16} className="text-blue-600" /> {t('selectLanguage')}
+                <GlobeIcon size={16} className="text-blue-600 dark:text-blue-400" /> {t('selectLanguage')}
               </h3>
               <button 
                 onClick={() => setIsLanguageModalOpen(false)}
-                className="text-slate-400 hover:text-slate-600 text-xs font-bold p-1"
+                className="text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 text-xs font-bold p-1"
               >
                 ✕
               </button>
@@ -402,12 +479,12 @@ export default function Home() {
                     className={`w-full p-3.5 rounded-xl text-xs font-bold transition-all text-left border flex items-center justify-between active:scale-98 ${
                       isSelected
                         ? 'bg-blue-600 text-white border-blue-600 shadow-md'
-                        : 'bg-slate-50 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-750'
+                        : 'bg-slate-50 dark:bg-slate-800 text-slate-700 dark:text-slate-200 border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-750'
                     }`}
                   >
                     <div>
                       <span className="block font-bold">{lang.name}</span>
-                      <span className={`text-[10px] block mt-0.5 ${isSelected ? 'text-blue-100' : 'text-slate-450 dark:text-slate-500'}`}>
+                      <span className={`text-[10px] block mt-0.5 ${isSelected ? 'text-blue-100' : 'text-slate-450 dark:text-slate-350'}`}>
                         {lang.desc}
                       </span>
                     </div>

@@ -95,9 +95,38 @@ export default function CameraPage() {
     if (file) {
       const reader = new FileReader();
       reader.onloadend = () => {
-        const photoUrl = reader.result as string;
-        setCapturedPhoto(photoUrl);
-        diagnosis.setCurrentPhoto(photoUrl);
+        const rawPhotoUrl = reader.result as string;
+
+        // Compress image client-side to max 1024px for fast AI Vision payloads
+        const img = new Image();
+        img.onload = () => {
+          const maxDim = 1024;
+          let w = img.width;
+          let h = img.height;
+          if (w > maxDim || h > maxDim) {
+            if (w > h) {
+              h = Math.round((h * maxDim) / w);
+              w = maxDim;
+            } else {
+              w = Math.round((w * maxDim) / h);
+              h = maxDim;
+            }
+          }
+          const canvas = document.createElement('canvas');
+          canvas.width = w;
+          canvas.height = h;
+          const ctx = canvas.getContext('2d');
+          if (ctx) {
+            ctx.drawImage(img, 0, 0, w, h);
+            const compressedUrl = canvas.toDataURL('image/jpeg', 0.82);
+            setCapturedPhoto(compressedUrl);
+            diagnosis.setCurrentPhoto(compressedUrl);
+          } else {
+            setCapturedPhoto(rawPhotoUrl);
+            diagnosis.setCurrentPhoto(rawPhotoUrl);
+          }
+        };
+        img.src = rawPhotoUrl;
         
         // Stop camera stream
         if (stream) {
@@ -154,7 +183,7 @@ export default function CameraPage() {
         <h1 className="text-md font-bold uppercase tracking-wider text-slate-200">Capture Fail</h1>
         <button 
           onClick={() => fileInputRef.current?.click()}
-          className="text-xs bg-slate-800 hover:bg-slate-700 px-3 py-1.5 rounded-lg font-semibold text-slate-350"
+          className="text-xs bg-slate-800 hover:bg-slate-700 px-3 py-1.5 rounded-lg font-semibold text-slate-200"
         >
           Upload File
         </button>
@@ -196,12 +225,12 @@ export default function CameraPage() {
           </div>
         ) : (
           <div className="text-center p-6 space-y-5 w-full max-w-xs animate-fade-in">
-            <div className="w-16 h-16 bg-slate-900 rounded-full flex items-center justify-center mx-auto border border-slate-800 text-slate-400">
+            <div className="w-16 h-16 bg-slate-900 rounded-full flex items-center justify-center mx-auto border border-slate-800 text-slate-300">
               <CameraIcon size={32} />
             </div>
             <div>
-              <h3 className="text-sm font-bold text-slate-350">{cameraError || 'Camera Off'}</h3>
-              <p className="text-xs text-slate-500 mt-1">Upload a photo from your files or select a sample below.</p>
+              <h3 className="text-sm font-bold text-slate-200">{cameraError || 'Camera Off'}</h3>
+              <p className="text-xs text-slate-400 mt-1">Upload a photo from your files or select a sample below.</p>
             </div>
             
             <button
@@ -220,7 +249,7 @@ export default function CameraPage() {
           <div className="flex gap-4">
             <button
               onClick={retakePhoto}
-              className="flex-1 bg-slate-855 hover:bg-slate-800 border border-slate-700 text-slate-300 font-bold py-3.5 rounded-xl transition-colors text-sm"
+              className="flex-1 bg-slate-800 hover:bg-slate-750 border border-slate-700 text-slate-200 font-bold py-3.5 rounded-xl transition-colors text-sm"
             >
               Retake / Clear
             </button>
@@ -247,17 +276,17 @@ export default function CameraPage() {
 
             {/* Test Sample Drawer */}
             <div>
-              <p className="text-[10px] font-bold text-slate-500 tracking-wider uppercase mb-2">Or select a demo fail</p>
+              <p className="text-[10px] font-bold text-slate-400 tracking-wider uppercase mb-2">Or select a demo fail</p>
               <div className="grid grid-cols-3 gap-2">
                 {SAMPLES.map((sample) => (
                   <button
                     key={sample.id}
                     onClick={() => selectSample(sample.img, sample.id)}
-                    className="bg-slate-950 hover:bg-slate-850 rounded-lg p-2 text-left border border-slate-800 transition-colors flex flex-col items-center justify-center text-center hover:scale-[1.03]"
+                    className="bg-slate-950 hover:bg-slate-800 rounded-lg p-2 text-left border border-slate-800 transition-colors flex flex-col items-center justify-center text-center hover:scale-[1.03]"
                   >
                     {sample.icon}
-                    <span className="text-[10px] font-bold text-slate-200 block truncate">{sample.label}</span>
-                    <span className="text-[9px] text-slate-500 mt-0.5 block truncate max-w-full">{sample.desc}</span>
+                    <span className="text-[10px] font-bold text-white block truncate">{sample.label}</span>
+                    <span className="text-[9px] text-slate-400 mt-0.5 block truncate max-w-full">{sample.desc}</span>
                   </button>
                 ))}
               </div>

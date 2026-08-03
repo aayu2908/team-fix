@@ -48,7 +48,7 @@ export default function FeedbackPage() {
           {/* Header Summary */}
           <div>
             <h2 className="text-lg font-black text-slate-900 dark:text-white">What didn&apos;t work?</h2>
-            <p className="text-xs text-slate-450 dark:text-slate-400 mt-1.5 leading-relaxed">
+            <p className="text-xs text-slate-450 dark:text-slate-300 mt-1.5 leading-relaxed">
               Help us improve! Tell us what went wrong with your diagnosis report for{' '}
               <strong className="text-blue-600 dark:text-blue-400">
                 {currentDiagnosis?.issue || 'your failure scan'}
@@ -59,7 +59,7 @@ export default function FeedbackPage() {
 
           {/* Reason Selection */}
           <div className="space-y-3">
-            <label className="block text-[10px] font-bold text-slate-400 dark:text-slate-500 uppercase tracking-wider">
+            <label className="block text-[10px] font-bold text-slate-400 dark:text-slate-350 uppercase tracking-wider">
               Select the primary reason
             </label>
             
@@ -74,7 +74,7 @@ export default function FeedbackPage() {
                     className={`w-full p-4 rounded-xl text-xs font-bold transition-all text-left border flex items-center gap-3 active:scale-98 ${
                       isSelected
                         ? 'bg-blue-600 text-white border-blue-600 shadow-sm'
-                        : 'bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-350 border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-755'
+                        : 'bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-750'
                     }`}
                   >
                     <span className={`p-1.5 rounded-lg flex items-center justify-center shrink-0 ${isSelected ? 'bg-white/10' : 'bg-slate-50 dark:bg-slate-950'}`}>
@@ -90,7 +90,7 @@ export default function FeedbackPage() {
 
           {/* Textarea details */}
           <div className="space-y-3">
-            <label className="block text-[10px] font-bold text-slate-400 dark:text-slate-500 uppercase tracking-wider">
+            <label className="block text-[10px] font-bold text-slate-400 dark:text-slate-350 uppercase tracking-wider">
               What happened instead? (Optional)
             </label>
             <textarea
@@ -108,7 +108,7 @@ export default function FeedbackPage() {
             className={`w-full font-bold py-3.5 rounded-xl transition-all shadow-md text-sm ${
               selectedReason
                 ? 'bg-blue-600 hover:bg-blue-700 text-white active:scale-95'
-                : 'bg-slate-200 dark:bg-slate-800 text-slate-400 dark:text-slate-650 cursor-not-allowed shadow-none'
+                : 'bg-slate-200 dark:bg-slate-800 text-slate-400 dark:text-slate-500 cursor-not-allowed shadow-none'
             }`}
           >
             Submit Feedback
@@ -126,7 +126,7 @@ export default function FeedbackPage() {
             
             <div className="space-y-1.5">
               <h3 className="text-md font-black text-slate-950 dark:text-white">Feedback Submitted</h3>
-              <p className="text-xs text-slate-500 leading-relaxed max-w-[240px] mx-auto">
+              <p className="text-xs text-slate-500 dark:text-slate-350 leading-relaxed max-w-[240px] mx-auto">
                 Thank you! Your feedback helps us retrain and improve our diagnosis algorithms.
               </p>
             </div>

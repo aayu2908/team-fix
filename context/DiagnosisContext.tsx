@@ -242,6 +242,12 @@ export const translations: { [key: string]: { [key: string]: string } } = {
   }
 };
 
+export interface DynamicQuestion {
+  id: string;
+  question: string;
+  options: string[];
+}
+
 interface DiagnosisContextType {
   currentPhoto: string | null;
   setCurrentPhoto: (photo: string | null) => void;
@@ -249,14 +255,19 @@ interface DiagnosisContextType {
   setCurrentCategory: (category: string) => void;
   currentAnswers: { [key: string]: string };
   setCurrentAnswers: (answers: { [key: string]: string }) => void;
+  dynamicQuestions: DynamicQuestion[];
+  setDynamicQuestions: (questions: DynamicQuestion[]) => void;
+  aiVisualNotes: string;
+  setAiVisualNotes: (notes: string) => void;
   currentDiagnosis: DiagnosisEntry['diagnosis'] | null;
   setCurrentDiagnosis: (diagnosis: DiagnosisEntry['diagnosis'] | null) => void;
   history: DiagnosisEntry[];
   savedAdvice: { id: string; title: string; tip: string; category: string }[];
   feedbackLogs: FeedbackLog[];
-  saveDiagnosis: () => void;
+  saveDiagnosis: (diagnosisData?: DiagnosisEntry['diagnosis']) => void;
   deleteDiagnosis: (id: string) => void;
   saveAdviceTip: (title: string, tip: string, category: string) => void;
+  deleteAdviceTip: (id: string) => void;
   addFeedback: (reason: string, details: string) => void;
   clearCurrent: () => void;
   language: string;
@@ -350,6 +361,8 @@ export function DiagnosisProvider({ children }: { children: React.ReactNode }) {
   const [currentPhoto, setCurrentPhoto] = useState<string | null>(null);
   const [currentCategory, setCurrentCategory] = useState('');
   const [currentAnswers, setCurrentAnswers] = useState<{ [key: string]: string }>({});
+  const [dynamicQuestions, setDynamicQuestions] = useState<DynamicQuestion[]>([]);
+  const [aiVisualNotes, setAiVisualNotes] = useState('');
   const [currentDiagnosis, setCurrentDiagnosis] = useState<DiagnosisEntry['diagnosis'] | null>(null);
   const [history, setHistory] = useState<DiagnosisEntry[]>([]);
   const [savedAdvice, setSavedAdvice] = useState<{ id: string; title: string; tip: string; category: string }[]>([]);
@@ -389,21 +402,25 @@ export function DiagnosisProvider({ children }: { children: React.ReactNode }) {
     return langDict[key] || translations['en'][key] || key;
   };
 
-  const saveDiagnosis = () => {
-    if (currentPhoto && currentDiagnosis) {
-      const entry: DiagnosisEntry = {
-        id: Date.now().toString(),
-        photo: currentPhoto,
-        category: currentCategory,
-        contextAnswers: currentAnswers,
-        diagnosis: currentDiagnosis,
-        timestamp: Date.now(),
-      };
-      const newHistory = [entry, ...history];
-      setHistory(newHistory);
-      localStorage.setItem('fixit_history', JSON.stringify(newHistory));
-      clearCurrent();
+  const saveDiagnosis = (diagnosisData?: DiagnosisEntry['diagnosis']) => {
+    const diagToSave = diagnosisData || currentDiagnosis;
+    if (!currentPhoto || !diagToSave) {
+      console.warn('[Fix It AI] Cannot save diagnosis: photo or diagnosis data missing.');
+      return;
     }
+
+    const entry: DiagnosisEntry = {
+      id: Date.now().toString(),
+      photo: currentPhoto,
+      category: currentCategory || 'baking',
+      contextAnswers: currentAnswers || {},
+      diagnosis: diagToSave,
+      timestamp: Date.now(),
+    };
+
+    const newHistory = [entry, ...history];
+    setHistory(newHistory);
+    localStorage.setItem('fixit_history', JSON.stringify(newHistory));
   };
 
   const deleteDiagnosis = (id: string) => {
@@ -413,12 +430,19 @@ export function DiagnosisProvider({ children }: { children: React.ReactNode }) {
   };
 
   const saveAdviceTip = (title: string, tip: string, category: string) => {
+    if (!tip) return;
     if (savedAdvice.some((item) => item.tip === tip)) return;
 
     const newAdvice = [
-      ...savedAdvice,
-      { id: Date.now().toString(), title, tip, category }
+      { id: Date.now().toString(), title, tip, category: category || 'baking' },
+      ...savedAdvice
     ];
+    setSavedAdvice(newAdvice);
+    localStorage.setItem('fixit_advice', JSON.stringify(newAdvice));
+  };
+
+  const deleteAdviceTip = (id: string) => {
+    const newAdvice = savedAdvice.filter((item) => item.id !== id);
     setSavedAdvice(newAdvice);
     localStorage.setItem('fixit_advice', JSON.stringify(newAdvice));
   };
@@ -442,6 +466,8 @@ export function DiagnosisProvider({ children }: { children: React.ReactNode }) {
     setCurrentCategory('');
     setCurrentAnswers({});
     setCurrentDiagnosis(null);
+    setDynamicQuestions([]);
+    setAiVisualNotes('');
   };
 
   return (
@@ -453,6 +479,10 @@ export function DiagnosisProvider({ children }: { children: React.ReactNode }) {
         setCurrentCategory,
         currentAnswers,
         setCurrentAnswers,
+        dynamicQuestions,
+        setDynamicQuestions,
+        aiVisualNotes,
+        setAiVisualNotes,
         currentDiagnosis,
         setCurrentDiagnosis,
         history,
@@ -461,6 +491,7 @@ export function DiagnosisProvider({ children }: { children: React.ReactNode }) {
         saveDiagnosis,
         deleteDiagnosis,
         saveAdviceTip,
+        deleteAdviceTip,
         addFeedback,
         clearCurrent,
         language,

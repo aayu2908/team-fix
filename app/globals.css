@@ -1,9 +1,17 @@
-@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&family=Playfair+Display:ital,wght@0,600;0,700;0,800;0,900;1,400;1,600&family=Alex+Brush&display=swap');
 @import "tailwindcss";
 
 :root {
   --background: #FCF6F0;
   --foreground: #2B1F1A;
+}
+
+.font-serif-heading {
+  font-family: 'Playfair Display', Georgia, serif;
+}
+
+.font-script {
+  font-family: 'Alex Brush', cursive;
 }
 
 @theme inline {
@@ -25,20 +33,29 @@
   --color-indigo-800: #2B1F1A;
   --color-indigo-900: #201612;
   
+  /* Slate warm neutral palette tuned for high contrast in light & dark mode */
   --color-slate-50: #FCF6F0;
-  --color-slate-100: #E5DCD3;
-  --color-slate-200: #F0DCC8;
-  --color-slate-300: #E5CBB2;
-  --color-slate-350: #A59182;
-  --color-slate-400: #8B7A6F;
-  --color-slate-450: #73645A;
-  --color-slate-500: #5C5047;
-  --color-slate-650: #463B34;
-  --color-slate-700: #352B26;
-  --color-slate-800: #2B1F1A;
-  --color-slate-850: #201612;
-  --color-slate-900: #1C120F;
-  --color-slate-950: #160F0C;
+  --color-slate-100: #F2E6DA;
+  --color-slate-200: #E4CEB9;
+  --color-slate-250: #D6BEAA;
+  --color-slate-300: #C7AF9C;
+  --color-slate-350: #B59C88;
+  --color-slate-400: #A18874;
+  --color-slate-450: #8F7562;
+  --color-slate-455: #8F7562;
+  --color-slate-500: #7A6250;
+  --color-slate-555: #665040;
+  --color-slate-600: #544032;
+  --color-slate-650: #463326;
+  --color-slate-700: #38281D;
+  --color-slate-750: #2F2016;
+  --color-slate-755: #2F2016;
+  --color-slate-800: #2A1C14;
+  --color-slate-805: #22150E;
+  --color-slate-850: #20140D;
+  --color-slate-855: #20140D;
+  --color-slate-900: #180D08;
+  --color-slate-950: #120905;
   
   --color-emerald-50: #EEF7F2;
   --color-emerald-100: #D8EFE2;
@@ -52,7 +69,7 @@
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --background: #160F0C;
+    --background: #120905;
     --foreground: #FAF2EB;
   }
 }
@@ -62,6 +79,19 @@ body {
   color: var(--foreground);
   font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
+}
+
+/* Universal Placeholder & Input Styling for Dark Mode */
+input::placeholder,
+textarea::placeholder {
+  color: #A18874;
+  opacity: 0.85;
+}
+
+.dark input::placeholder,
+.dark textarea::placeholder {
+  color: #C7AF9C;
+  opacity: 0.75;
 }
 
 /* Custom Scrollbar for sleek mobile aesthetics */
@@ -175,9 +205,15 @@ body {
   padding: 1.5px; /* Padded border effect */
   transition: box-shadow 0.3s ease;
 }
+@media (prefers-color-scheme: dark) {
+  .aurora-border-glow {
+    background: linear-gradient(270deg, #8C4F2B, #38281D, #3F7A5C, #38281D);
+  }
+}
 .aurora-input {
   width: 100%;
   background: #FAF2EB;
+  color: #180D08;
   border-radius: 13px;
   padding: 12px 14px;
   font-size: 13px;
@@ -187,8 +223,14 @@ body {
   font-family: inherit;
   transition: all 0.3s ease;
 }
+@media (prefers-color-scheme: dark) {
+  .aurora-input {
+    background: #2A1C14;
+    color: #FAF2EB;
+  }
+}
 .dark .aurora-input {
-  background: #2B1F1A;
+  background: #2A1C14;
   color: #FAF2EB;
 }
 .aurora-border-glow:focus-within {
